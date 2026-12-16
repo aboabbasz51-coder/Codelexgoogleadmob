@@ -35,25 +35,27 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir -p www
+          test -f index.html
           cp index.html www/index.html
 
       - name: Install dependencies
         run: npm install
 
-      - name: create Android project - name: Add Firebase config
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Add Firebase config
         run: |
           test -f google-services.json
           cp google-services.json android/app/google-services.json
           sed -i 's/^ext {/ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
           grep -q rgcfaIncludeGoogle android/variables.gradle
-        run: npx cap add android
 
       - name: Prepare app icon
         run: |
           mkdir -p assets
           test -f icon-1.png
           cp icon-1.png assets/icon.png
-          file assets/icon.png
 
       - name: Generate Android icons
         run: |
@@ -67,18 +69,20 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
-      - name: Decode signing key       - name: Show SHA fingerprints
-        env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: |
-          keytool -list -v -keystore android/app/codelex-release.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" | grep -E "SHA1|SHA256"
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      - name: Decode signing key
         run: |
           test -n "$ANDROID_KEYSTORE_BASE64"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/codelex-release.jks
           test -s android/app/codelex-release.jks
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+
+      - name: Show SHA fingerprints
+        run: |
+          keytool -list -v -keystore android/app/codelex-release.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" | grep -E "SHA1|SHA256"
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
 
       - name: Configure release signing
         run: |

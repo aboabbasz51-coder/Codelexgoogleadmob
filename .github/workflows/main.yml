@@ -1,3 +1,4 @@
+
 name: Build Codelex APK
 
 on:
@@ -45,8 +46,9 @@ jobs:
       - name: Prepare app icon
         run: |
           mkdir -p assets
-          cp icon.png assets/icon-1.png
-          file assets/icon-1.png
+          test -f icon-1.png
+          cp icon-1.png assets/icon.png
+          file assets/icon.png
 
       - name: Generate Android icons
         run: |

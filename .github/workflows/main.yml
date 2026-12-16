@@ -45,8 +45,8 @@ jobs:
       - name: Prepare app icon
         run: |
           mkdir -p assets
-          cp icon.png assets/icon.png
-          file assets/icon.png
+          cp icon.png assets/icon-1.png
+          file assets/icon-1.png
 
       - name: Generate Android icons
         run: |

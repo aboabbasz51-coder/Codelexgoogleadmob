@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p assets
           cp icon.png assets/icon.png
-          file assets/icon-only.png
+          file assets/icon.png
 
       - name: Generate Android icons
         run: |

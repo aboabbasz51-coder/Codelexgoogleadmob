@@ -330,7 +330,14 @@ showWelcome();
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const app=initializeApp({apiKey:"AIzaSyD-jg4LyuJfuRWnHJ5cyIG41n050quV_Ss",authDomain:"codelex-2027.firebaseapp.com",projectId:"codelex-2027",storageBucket:"codelex-2027.firebasestorage.app",messagingSenderId:"273613025648",appId:"1:273613025648:web:debefeddabd6684cc85fb5"});
+const app=initializeApp({
+  apiKey: "AIzaSyCWeVrr7TBpsaCgXemxAdoMyfkg3J58w2o",
+  authDomain: "codelex-2026.firebaseapp.com",
+  projectId: "codelex-2026",
+  storageBucket: "codelex-2026.firebasestorage.app",
+  messagingSenderId: "903017086619",
+  appId: "1:903017086619:web:bbf06ec4db8b537786103e"
+});
 window.FB={auth:getAuth(app),db:getFirestore(app),GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,doc,getDoc,setDoc,user:null};
 window.dispatchEvent(new Event("fb-ready"));
 </script>

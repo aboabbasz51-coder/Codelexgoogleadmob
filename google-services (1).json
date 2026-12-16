@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "903017086619",
+    "project_id": "codelex-2026",
+    "storage_bucket": "codelex-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:903017086619:android:ec23a7cec6cd79c786103e",
+        "android_client_info": {
+          "package_name": "com.abbas.codelex"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "903017086619-7mufj89v9b75l731v8t7ovit3hc6s14c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.abbas.codelex",
+            "certificate_hash": "d85941af0f931a8583a6113ea15549b3fd534a68"
+          }
+        },
+        {
+          "client_id": "903017086619-429agqvldnnko734bganfpgbbkvg2h99.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADLnJG1bJjAaH8BF4DhBHWeqL9PhMY1mE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "903017086619-429agqvldnnko734bganfpgbbkvg2h99.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

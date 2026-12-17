@@ -348,4 +348,22 @@ if ("serviceWorker" in navigator) {
   });
 }
  </script>
-</body></html>
+<script type="module">
+import {signInWithCredential} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+window.signInWithCredentialFn = signInWithCredential;
+</script>
+<script>
+window.login = async function(){
+  try{
+    const cap = window.Capacitor;
+    if(cap && cap.isNativePlatform && cap.isNativePlatform()){
+      const r = await cap.Plugins.FirebaseAuthentication.signInWithGoogle();
+      const idToken = r && r.credential && r.credential.idToken;
+      if(!idToken) throw new Error("no-id-token");
+      await window.signInWithCredentialFn(FB.auth, FB.GoogleAuthProvider.credential(idToken));
+    } else {
+      await FB.signInWithPopup(FB.auth, new FB.GoogleAuthProvider());
+    }
+  }catch(e){ msg = tr("loginError") + (e.code || e.message); render(); }
+};
+</script></body></html>

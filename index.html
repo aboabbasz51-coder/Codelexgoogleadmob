@@ -1,732 +1,1276 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>Codelex</title>
-<meta name="claude:search" content="Codelex is an Arabic app for learning programming vocabulary. Ten levels of English terms with Arabic meanings and code examples, with progress saved per person. Dark navy and cyan look, like a flashcard or language-learning app.">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Codelex — معاينة كاملة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07122b;--card:#0f2147;--line:#1d3a73;--acc:#22d3ee;--tx:#e6f1ff;--mu:#9db4d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Naskh Arabic","Traditional Arabic",serif}
-main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mu);font-size:15px;margin-bottom:16px}
-.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;width:100%;color:var(--tx);font:inherit;text-align:right;cursor:pointer}
-.n{width:34px;height:34px;border-radius:50%;background:#12356f;color:var(--acc);font:700 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
-.t{flex:1;font-size:17px;font-weight:700}.c{color:var(--mu);font-size:13px}
-.bar{height:5px;background:var(--line);border-radius:5px;margin-top:6px}.bar i{display:block;height:5px;background:var(--acc);border-radius:5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}
-.en{font-family:Inter,system-ui,sans-serif;direction:ltr;text-align:left}
-.term{font-size:32px;color:var(--acc);margin:0 0 10px}
-.term.en{color:#facc15}
-pre{direction:ltr;text-align:left;background:#0a1a3a;border-radius:10px;padding:12px;font-size:14px;overflow-x:auto;margin:12px 0 0;color:var(--tx)}
-.btn{background:var(--acc);color:var(--bg);border:0;border-radius:12px;padding:0 18px;height:48px;font:700 17px "Noto Naskh Arabic",serif;cursor:pointer;width:100%;margin-top:6px}
-.ghost{background:none;border:1px solid var(--line);color:var(--tx)}
-.top{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:14px}
-.top button{background:none;border:0;color:var(--acc);font:inherit;font-size:16px;cursor:pointer;padding:8px 0}
-.sp{display:inline-flex;align-items:center;gap:6px;background:#12356f;color:var(--acc);border:0;border-radius:20px;height:40px;padding:0 16px;margin:0 0 12px 8px;font:700 15px "Noto Naskh Arabic",serif;cursor:pointer}
-#st{font-size:12px;color:var(--mu);margin-top:14px;text-align:center}
-#welcome{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;color:var(--tx);font-family:"Noto Naskh Arabic","Amiri",serif;transition:opacity .4s}
-#welcome .logo{font:700 34px Inter,sans-serif;color:var(--acc);margin-bottom:18px;direction:ltr}
-#welcomeText{font-family:"Noto Naskh Arabic",serif;font-size:25px;font-weight:700;line-height:2;max-width:420px;margin:0 0 28px}
-#welcomeStart{max-width:260px;font-family:"Noto Naskh Arabic",serif;font-size:20px}
-</style>
+:root {
+  --bg: #050b18;
+  --card: #0c1933;
+  --card-2: #102246;
+  --line: #1d396e;
+  --acc: #22d3ee;
+  --acc-dim: rgba(34, 211, 238, 0.16);
+  --tx: #eef6ff;
+  --mu: #98b1d4;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
 
-<style>
-.app-header{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:4px 0;color:var(--tx);font:700 19px Inter,sans-serif;direction:inherit}
-.menu-button{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--acc);font-size:24px;cursor:pointer}
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:1000;opacity:0;visibility:hidden;transition:.2s}
-.drawer-overlay.open{opacity:1;visibility:visible}
-.drawer{position:fixed;z-index:1001;top:0;bottom:0;inset-inline-start:0;width:min(310px,86vw);padding:20px 16px;background:#0b1b3a;border-inline-end:1px solid var(--line);transform:translateX(-105%);transition:transform .25s;overflow-y:auto;box-sizing:border-box;direction:inherit}
-html[dir="rtl"] .drawer{transform:translateX(105%)}
-.drawer.open{transform:translateX(0)!important}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;color:var(--acc);font:700 22px Inter,sans-serif;margin-bottom:22px;direction:ltr}
-.drawer-close{border:0;background:none;color:var(--tx);font-size:28px;cursor:pointer}
-.drawer-profile{display:flex;align-items:center;gap:12px;padding:14px 8px;margin-bottom:14px;background:#10274b;border-radius:14px}
-.drawer-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--acc)}
-.drawer-avatar.placeholder{display:grid;place-items:center;background:#183b70;font-size:25px}
-.drawer-user{min-width:0;overflow-wrap:anywhere}.drawer-name{font-weight:700;color:var(--tx)}.drawer-email{font-size:12px;color:var(--mu);direction:ltr;text-align:start}
-.drawer-login,.drawer-logout{border:1px solid var(--line);background:#12356f;color:var(--tx);padding:8px 12px;border-radius:9px;font:inherit;cursor:pointer;margin-top:7px}
-.drawer-item{width:100%;display:flex;align-items:center;gap:12px;padding:13px 10px;border:0;border-radius:10px;background:transparent;color:var(--tx);font:700 16px inherit;text-align:start;cursor:pointer}
-.drawer-item:active,.lang-choice:active{background:#183b70}
-.drawer-section{color:var(--mu);font-size:13px;margin:16px 8px 8px}
-.lang-options,.settings-langs{display:grid;gap:8px}
-.lang-choice{width:100%;border:1px solid var(--line);background:#10274b;color:var(--tx);border-radius:10px;padding:11px;text-align:start;font:inherit;cursor:pointer}
-.lang-choice.selected{border-color:var(--acc);background:#12356f;color:#fff}
-.drawer-author,.about-author{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;text-align:center;display:grid;gap:5px}
-.drawer-author small,.about-author small{color:var(--mu)}.drawer-author strong,.about-author strong{font:700 20px Inter,sans-serif;color:var(--acc);direction:ltr}
-.about-logo{font:700 30px Inter,sans-serif;color:var(--acc);direction:ltr;text-align:center}
-.about-card p{font-size:18px;line-height:1.9}
-html[dir="ltr"] .row{text-align:left}
-html[dir="ltr"] .top{direction:ltr}
-html[dir="ltr"] .card{direction:ltr}
-</style>
+* {
+  box-sizing: border-box;
+}
 
-<link rel="manifest" href="./manifest.json">
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #0b1c3d 0%, var(--bg) 55%);
+  color: var(--tx);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--acc);
+  background: var(--card-2);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 8px var(--acc);
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: rgba(12, 25, 51, 0.85);
+}
+
+.brand-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--acc-dim);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: var(--acc);
+  font: 700 13px Inter, sans-serif;
+  display: grid;
+  place-items: center;
+}
+
+.brand-name {
+  font: 700 18px Inter, sans-serif;
+  color: var(--tx);
+  letter-spacing: -0.02em;
+}
+
+/* Main Hero Card */
+.hero-card {
+  background: linear-gradient(165deg, #0f234a 0%, #09142b 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-titles {
+  text-align: end;
+}
+
+html[dir="ltr"] .hero-titles {
+  text-align: start;
+}
+
+.hero-titles h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tx);
+}
+
+.hero-titles p {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--mu);
+}
+
+/* Radial Progress */
+.ring-wrap {
+  position: relative;
+  width: 212px;
+  height: 212px;
+  margin: 18px auto 14px;
+  display: grid;
+  place-items: center;
+}
+
+.ring-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.16);
+  stroke-width: 12;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 12;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.55));
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ring-pct {
+  font: 800 38px Inter, sans-serif;
+  color: var(--tx);
+  line-height: 1.05;
+}
+
+.ring-count {
+  margin-top: 4px;
+  font: 600 14px Inter, sans-serif;
+  color: var(--mu);
+}
+
+.ring-rem {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--acc);
+}
+
+.status-banner {
+  margin: 6px auto 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: #cffafe;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-wrap {
+  text-align: center;
+}
+
+/* Stat Cards */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mini-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px 14px;
+  text-align: center;
+}
+
+.mini-stat strong {
+  display: block;
+  font: 800 28px Inter, sans-serif;
+  color: var(--acc);
+  line-height: 1.15;
+}
+
+.mini-stat span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--mu);
+  font-weight: 500;
+}
+
+/* Primary CTA */
+.cta-wrap {
+  margin-top: 14px;
+}
+
+.cta-btn {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--acc);
+  color: #041024;
+  font: 700 17px "IBM Plex Sans Arabic", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(34, 211, 238, 0.25);
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.cta-btn:hover {
+  filter: brightness(1.05);
+}
+
+.cta-btn:active {
+  transform: scale(0.985);
+}
+
+.next-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--mu);
+}
+
+.next-hint code {
+  font-family: Inter, monospace;
+  color: var(--acc);
+  background: rgba(34, 211, 238, 0.1);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* Banner Ad Placeholder Area */
+.banner-slot {
+  margin-top: 16px;
+  min-height: 58px;
+  border-radius: 14px;
+  border: 1px dashed rgba(152, 177, 212, 0.28);
+  background: rgba(12, 25, 51, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mu);
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+/* Subviews */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--mu);
+  font-size: 13.5px;
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  color: var(--acc);
+  font: 700 14px "IBM Plex Sans Arabic", sans-serif;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.en {
+  font-family: Inter, sans-serif;
+  direction: ltr;
+  text-align: left;
+}
+
+.term-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #facc15;
+  margin: 0 0 10px;
+}
+
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--acc);
+  font: 700 13px "IBM Plex Sans Arabic", sans-serif;
+  cursor: pointer;
+  margin-inline-end: 8px;
+  margin-bottom: 10px;
+}
+
+pre {
+  direction: ltr;
+  text-align: left;
+  background: #060f22;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font: 500 13px/1.6 Inter, monospace;
+  color: #bae6fd;
+  overflow-x: auto;
+  margin: 12px 0 0;
+}
+
+.btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  border: 0;
+  background: var(--acc);
+  color: #051124;
+  font: 700 15px "IBM Plex Sans Arabic", sans-serif;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--tx);
+}
+
+.row-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 12px 14px;
+  margin-bottom: 9px;
+  color: var(--tx);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.row-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.num-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--acc);
+  font: 700 14px Inter, sans-serif;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.bar {
+  height: 6px;
+  background: #142852;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  border-radius: 999px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  font: inherit;
+  margin-bottom: 12px;
+}
+
+.lang-opt {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--tx);
+  font: 700 14px inherit;
+  text-align: start;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.lang-opt.active {
+  border-color: var(--acc);
+  background: rgba(34, 211, 238, 0.16);
+}
+
+.toast {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ok);
+}
+
+/* Drawer */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: min(315px, 86vw);
+  background: #081329;
+  border-inline-end: 1px solid var(--line);
+  z-index: 100;
+  padding: 18px 14px 28px;
+  overflow-y: auto;
+  transform: translateX(105%);
+  transition: transform .25s ease;
+}
+
+html[dir="ltr"] .drawer {
+  transform: translateX(-105%);
+}
+
+.drawer.open {
+  transform: translateX(0) !important;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.drawer-head strong {
+  font: 700 20px Inter, sans-serif;
+  color: var(--acc);
+}
+
+.close-x {
+  background: none;
+  border: 0;
+  color: var(--tx);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.drawer-sec {
+  margin: 14px 6px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+}
+
+.drawer-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tx);
+  font: 600 14.5px "IBM Plex Sans Arabic", sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+.drawer-item:hover {
+  background: var(--card);
+}
+
+.drawer-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.drawer-item small {
+  margin-inline-start: auto;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+.lvl-collapse {
+  padding-inline-start: 6px;
+  margin-top: 4px;
+}
+</style>
 </head>
-<body><main id="app"></main>
-<div id="welcome" dir="rtl"><div class="logo">Codelex</div><p id="welcomeText"></p><button id="welcomeStart" class="btn" type="button" onclick="closeWelcome()">ابدأ</button></div><script>
-const L=[["أساسيات البرمجة","algorithm|خوارزمية: خطوات مرتبة لحل مشكلة معينة.|1. اغلِ الماء\n2. أضف الشاي\n3. انتظر دقيقتين;code|كود: التعليمات التي يكتبها المبرمج ليفهمها الحاسوب.|print(\"Hello\")>;bug|خطأ برمجي: عيب يجعل البرنامج يعمل بشكل غير صحيح.|total = 5 + \"5\"  // bug;debug|تصحيح الأخطاء: البحث عن الأخطاء البرمجية وإصلاحها.|console.log(total)  // debug;compile|ترجمة: تحويل الكود إلى لغة يفهمها الجهاز.|gcc main.c -o app"],
-["المتغيرات وأنواع البيانات","variable|متغير: مكان في الذاكرة يحمل اسمًا ويخزّن قيمة.|let age = 25;string|نص: سلسلة من الحروف.|let name = \"Abbas\";integer|عدد صحيح: رقم بلا كسور.|let count = 10;boolean|منطقي: قيمته صح أو خطأ فقط.|let isOpen = true;constant|ثابت: قيمة لا تتغير بعد تحديدها.|const PI = 3.14"],
-["الشروط والتكرار","condition|شرط: اختبار يحدد أي مسار يُنفَّذ.|if (age > 18) {...};else|وإلا: ما يُنفَّذ إذا لم يتحقق الشرط.|if (a) {...} else {...};loop|حلقة تكرار: تكرار مجموعة أوامر عدة مرات.|for (i=0; i<3; i++) {...};while|طالما: تكرار الأوامر ما دام الشرط صحيحًا.|while (x < 5) { x++ };break|إيقاف: الخروج من الحلقة فورًا.|if (done) break;"],
-["الدوال والأوامر","function|دالة: مجموعة أوامر لها اسم، تُكتب مرة وتُستدعى كلما احتجنا إليها.|function greet(name) {\n  return \"Hello \" + name;\n};parameter|معامل: قيمة تستقبلها الدالة عند استدعائها.|function add(a, b) {...};return|إرجاع: إخراج نتيجة من الدالة.|return a + b;;call|استدعاء: تشغيل الدالة.|greet(\"Ali\");keyword|كلمة محجوزة: كلمة لها معنى خاص في اللغة، لا تُستخدم اسمًا.|if, for, return, class"],
-["هياكل البيانات","array|مصفوفة: قائمة مرتبة من القيم.|let a = [1, 2, 3];object|كائن: بيانات مرتبطة بأسماء (مفتاح وقيمة).|{name: \"Ali\", age: 20};stack|مكدس: آخر ما دخل أول ما يخرج.|stack.push(1); stack.pop();queue|طابور: أول ما دخل أول ما يخرج.|queue.push(1); queue.shift();index|فهرس: رقم موضع العنصر، يبدأ من صفر.|a[0]  // 1"],
-["تطوير التطبيقات","frontend|الواجهة الأمامية: ما يراه المستخدم ويتفاعل معه.|HTML, CSS, JavaScript;backend|الخلفية: الجزء الذي يعمل على الخادم.|Node.js, Python;framework|إطار عمل: مجموعة أدوات جاهزة تسرّع بناء التطبيق.|React, Django;library|مكتبة: كود جاهز نستخدمه في مشروعنا.|import lodash from \"lodash\";version control|التحكم في الإصدارات: تتبّع تغييرات الكود.|git commit -m \"first\""],
-["قواعد البيانات","database|قاعدة بيانات: مكان منظّم لتخزين البيانات.|users, orders, products;table|جدول: صفوف وأعمدة تحمل نوعًا واحدًا من البيانات.|users(id, name);query|استعلام: طلب بيانات من القاعدة.|SELECT * FROM users;primary key|مفتاح أساسي: قيمة تميّز كل صف.|id INT PRIMARY KEY;join|ربط: دمج بيانات من جدولين.|JOIN orders ON ..."],
-["الإنترنت والشبكات","server|خادم: حاسوب يستقبل الطلبات ويرد عليها.|server.listen(3000);client|عميل: الجهاز أو المتصفح الذي يرسل الطلب.|browser, phone;API|واجهة برمجية: طريقة تتكلم بها البرامج مع بعضها.|GET /api/users;IP address|عنوان IP: عنوان الجهاز على الشبكة.|192.168.1.1;protocol|بروتوكول: قواعد متفق عليها لتبادل البيانات.|HTTP, HTTPS"],
-["الأمن السيبراني","encryption|تشفير: تحويل البيانات لشكل لا يقرؤه إلا من يملك المفتاح.|\"hello\" -> \"x9#kQ\";password hash|تجزئة كلمة المرور: بصمة لا يمكن عكسها لتخزين كلمة المرور بأمان.|sha256(\"pass\");phishing|تصيّد: رسالة مزيفة لسرقة بياناتك.|fake-bank-login.com;firewall|جدار ناري: يمنع الاتصالات غير المسموحة.|block port 22;two-factor|مصادقة ثنائية: خطوتان للتحقق من الدخول.|password + SMS code"],
-["مصطلحات متقدمة","recursion|تكرار ذاتي: دالة تستدعي نفسها.|f(n) = n * f(n-1);cache|ذاكرة مؤقتة: تخزين النتائج لتسريع الوصول إليها.|cache[key] = value;async|غير متزامن: تنفيذ مهمة دون إيقاف بقية البرنامج.|await fetch(url);deploy|نشر: إتاحة التطبيق للمستخدمين.|firebase deploy;scalability|قابلية التوسع: قدرة النظام على تحمّل مستخدمين أكثر.|1k users -> 1M users"]];const X=["syntax|صياغة: قواعد كتابة الكود في اللغة.|print('Hi');IDE|بيئة تطوير: برنامج لكتابة الكود وتشغيله.|VS Code;comment|تعليق: ملاحظة في الكود لا تُنفَّذ.|// this is a note;input|مُدخَل: بيانات يستقبلها البرنامج.|name = input();output|مُخرَج: ما يعرضه البرنامج.|print(result)","float|عدد عشري: رقم فيه كسر.|let price = 9.99;null|لا قيمة: المتغير فارغ عمدًا.|let x = null;type|نوع: تصنيف البيانات (نص، رقم...).|typeof 5;assign|إسناد: وضع قيمة في متغير.|x = 10;scope|نطاق: المكان الذي يُرى فيه المتغير.|{ let a = 1 }","operator|معامل عملية: رمز يجري عملية.|+ - * / > ==;switch|اختيار متعدد: يختار من عدة حالات.|switch (day) {...};nested|متداخل: شرط أو حلقة داخل أخرى.|for { for { } };iterate|تكرار على العناصر: المرور على كل عنصر.|for (x of list);infinite loop|حلقة لا نهائية: حلقة لا تتوقف أبدًا.|while (true) { }","argument|وسيط: القيمة الفعلية الممرَّرة للدالة.|add(2, 3);void|بلا إرجاع: دالة لا ترجع قيمة.|void log();callback|دالة رجوع: دالة تُمرَّر لأخرى لتُنفَّذ لاحقًا.|setTimeout(done, 1000);arrow function|دالة سهمية: صيغة مختصرة لكتابة الدالة.|(a, b) => a + b;method|طريقة: دالة داخل كائن.|user.save()","linked list|قائمة مترابطة: عقد كل منها تشير إلى التالية.|A → B → C;hash map|خريطة تجزئة: مفتاح وقيمة للوصول السريع.|map['id'];tree|شجرة: بيانات مرتبة على شكل فروع.|root → left, right;sort|ترتيب: ترتيب العناصر تصاعديًا أو تنازليًا.|[3,1,2] → [1,2,3];set|مجموعة: عناصر فريدة بلا تكرار.|new Set([1,1,2])","component|مكوّن: قطعة واجهة قابلة لإعادة الاستخدام.|<Button />;routing|توجيه: ربط الروابط بالصفحات.|/home → Home;state|حالة: بيانات تتغير فتؤثر على الواجهة.|count = 3;responsive|متجاوب: واجهة تناسب كل أحجام الشاشات.|max-width: 600px;testing|اختبار: التأكد أن الكود يعمل كما ينبغي.|expect(add(2,3)).toBe(5)","index|فهرس: يسرّع البحث في الجدول.|CREATE INDEX idx ON users(name);foreign key|مفتاح أجنبي: يربط جدولًا بجدول آخر.|user_id REFERENCES users;SQL|لغة الاستعلام: لغة التعامل مع قواعد البيانات العلائقية.|SELECT name FROM users;NoSQL|قاعدة غير علائقية: تخزّن بيانات مرنة بلا جداول ثابتة.|{ name: 'Ali' };transaction|معاملة: عمليات تنجح معًا أو تفشل معًا.|BEGIN ... COMMIT","DNS|نظام أسماء النطاقات: يحوّل اسم الموقع إلى عنوان IP.|google.com → IP;HTTP request|طلب HTTP: رسالة من العميل إلى الخادم.|GET /index.html;status code|رمز الحالة: رقم يوضح نتيجة الطلب.|200 OK, 404 Not Found;bandwidth|عرض النطاق: كمية البيانات التي تمر في الثانية.|100 Mbps;latency|زمن التأخير: الوقت بين الطلب والاستجابة.|ping 20 ms","malware|برمجية خبيثة: برنامج يضر بالجهاز أو يسرق البيانات.|virus, ransomware;VPN|شبكة افتراضية خاصة: تشفّر اتصالك وتخفي عنوانك.|VPN on;authentication|مصادقة: التأكد من هوية المستخدم.|login(email, password);authorization|تفويض: تحديد ما يُسمح للمستخدم بفعله.|role: admin;SQL injection|حقن SQL: إدخال أوامر خبيثة عبر حقول الإدخال.|' OR 1=1 --","microservices|خدمات مصغّرة: تطبيق مقسّم لخدمات صغيرة مستقلة.|auth-service, pay-service;container|حاوية: بيئة معزولة تشغّل التطبيق بإعداداته.|docker run app;CI/CD|تكامل ونشر مستمر: أتمتة الاختبار والنشر.|push → test → deploy;machine learning|تعلّم الآلة: تعليم الحاسوب من البيانات.|model.fit(data);cloud|حوسبة سحابية: استخدام خوادم عبر الإنترنت.|AWS, Azure"];
-const T=L.map((l,i)=>(l[1]+";"+X[i]).split(/;(?=[a-zA-Z])/).map(s=>{const [e,d,c]=s.split("|");return {e,d,c:(c||"").replace(/>$/,"")}}));let S={done:{}},view="levels",lv=0,ix=0,store=null,msg="";
-const key=(l,i)=>l+"-"+i, cnt=l=>T[l].filter((_,i)=>S.done[key(l,i)]).length;
-const el=(h)=>{document.getElementById("app").innerHTML=h};
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){
- if(view==="levels"){
-  const tot=Object.keys(S.done).length;
-  el(`<h1>Codelex</h1>${authBar()}<div class="sub">تعلّم مصطلحات البرمجة · أنجزت ${tot} من ${T.flat().length}</div>`+
-  L.map((l,i)=>`<button class="row" onclick="openLv(${i})"><span class="n">${i+1}</span><span style="flex:1"><div class="t">${l[0]}</div><div class="c">${cnt(i)}/${T[i].length} مصطلحات</div><div class="bar"><i style="width:${cnt(i)/T[i].length*100}%"></i></div></span></button>`).join("")+`<div id="st">${esc(msg)}</div>`);
- } else {
-  const t=T[lv][ix],done=S.done[key(lv,ix)];
-  el(`<div class="top"><button onclick="view='levels';render()">‹ المستويات</button><span>المستوى ${lv+1} · ${ix+1}/${T[lv].length}</span></div>
-  <div class="card"><div class="term en">${esc(t.e)}</div><button class="sp" onclick="say(1)" aria-label="استمع للنطق">🔊 استمع</button><button class="sp" onclick="say(0.5)" aria-label="نطق بطيء">🐢 بطيء</button><div id="sm" class="c" style="margin-bottom:8px"></div><div style="font-size:20px;line-height:1.8">${esc(t.d)}</div>${t.c?`<pre>${esc(t.c)}</pre>`:""}</div>
-  <button class="btn" onclick="learn()">${done?"✓ تعلّمتها · التالي":"تعلّمتها · التالي"}</button>
-  ${ix>0?`<button class="btn ghost" onclick="ix--;render()">السابق</button>`:""}<div id="st">${esc(msg)}</div>`);
- }
+<body>
+<main id="app"></main>
+
+<script>
+const LEVELS_DATA = [
+  ["أساسيات البرمجة", [
+    ["algorithm", "خوارزمية: خطوات مرتبة لحل مشكلة معينة.", "1. اغلِ الماء\n2. أضف الشاي\n3. انتظر دقيقتين"],
+    ["code", "كود: التعليمات التي يكتبها المبرمج ليفهمها الحاسوب.", "print(\"Hello\")"],
+    ["bug", "خطأ برمجي: عيب يجعل البرنامج يعمل بشكل غير صحيح.", "total = 5 + \"5\" // bug"],
+    ["debug", "تصحيح الأخطاء: البحث عن الأخطاء البرمجية وإصلاحها.", "console.log(total) // debug"],
+    ["compile", "ترجمة: تحويل الكود إلى لغة يفهمها الجهاز.", "gcc main.c -o app"],
+    ["syntax", "صياغة: قواعد كتابة الكود في اللغة.", "print('Hi')"],
+    ["IDE", "بيئة تطوير: برنامج لكتابة الكود وتشغيله.", "VS Code"],
+    ["comment", "تعليق: ملاحظة في الكود لا تُنفَّذ.", "// this is a note"],
+    ["input", "مُدخَل: بيانات يستقبلها البرنامج.", "name = input()"],
+    ["output", "مُخرَج: ما يعرضه البرنامج.", "print(result)"]
+  ]],
+  ["المتغيرات وأنواع البيانات", [
+    ["variable", "متغير: مكان في الذاكرة يحمل اسمًا ويخزّن قيمة.", "let age = 25;"],
+    ["string", "نص: سلسلة من الحروف.", "let name = \"Abbas\";"],
+    ["integer", "عدد صحيح: رقم بلا كسور.", "let count = 10;"],
+    ["boolean", "منطقي: قيمته صح أو خطأ فقط.", "let isOpen = true;"],
+    ["constant", "ثابت: قيمة لا تتغير بعد تحديدها.", "const PI = 3.14;"],
+    ["float", "عدد عشري: رقم فيه كسر.", "let price = 9.99;"],
+    ["null", "لا قيمة: المتغير فارغ عمدًا.", "let x = null;"],
+    ["type", "نوع: تصنيف البيانات (نص، رقم...).", "typeof 5"],
+    ["assign", "إسناد: وضع قيمة في متغير.", "x = 10;"],
+    ["scope", "نطاق: المكان الذي يُرى فيه المتغير.", "{ let a = 1; }"]
+  ]],
+  ["الشروط والتكرار", [
+    ["condition", "شرط: اختبار يحدد أي مسار يُنفَّذ.", "if (age > 18) { ... }"],
+    ["else", "وإلا: ما يُنفَّذ إذا لم يتحقق الشرط.", "if (a) { ... } else { ... }"],
+    ["loop", "حلقة تكرار: تكرار مجموعة أوامر عدة مرات.", "for (let i=0; i<3; i++) {}"],
+    ["while", "طالما: تكرار الأوامر ما دام الشرط صحيحًا.", "while (x < 5) { x++; }"],
+    ["break", "إيقاف: الخروج من الحلقة فورًا.", "if (done) break;"],
+    ["operator", "معامل عملية: رمز يجري عملية.", "+ - * / > =="],
+    ["switch", "اختيار متعدد: يختار من عدة حالات.", "switch (day) { ... }"],
+    ["nested", "متداخل: شرط أو حلقة داخل أخرى.", "for (...) { for (...) {} }"],
+    ["iterate", "تكرار على العناصر: المرور على كل عنصر.", "for (const x of list) {}"],
+    ["infinite loop", "حلقة لا نهائية: حلقة لا تتوقف أبدًا.", "while (true) {}"]
+  ]],
+  ["الدوال والأوامر", [
+    ["function", "دالة: مجموعة أوامر لها اسم، تُكتب مرة وتُستدعى عند الحاجة.", "function greet(name) {\n  return \"Hello \" + name;\n}"],
+    ["parameter", "معامل: قيمة تستقبلها الدالة عند استدعائها.", "function add(a, b) {}"],
+    ["return", "إرجاع: إخراج نتيجة من الدالة.", "return a + b;"],
+    ["call", "استدعاء: تشغيل الدالة.", "greet(\"Ali\");"],
+    ["keyword", "كلمة محجوزة: كلمة لها معنى خاص في اللغة.", "if, for, return, class"],
+    ["argument", "وسيط: القيمة الفعلية الممرَّرة للدالة.", "add(2, 3);"],
+    ["void", "بلا إرجاع: دالة لا ترجع قيمة.", "void log();"],
+    ["callback", "دالة رجوع: دالة تُمرَّر لأخرى لتُنفَّذ لاحقًا.", "setTimeout(done, 1000);"],
+    ["arrow function", "دالة سهمية: صيغة مختصرة لكتابة الدالة.", "const add = (a, b) => a + b;"],
+    ["method", "طريقة: دالة داخل كائن.", "user.save();"]
+  ]],
+  ["هياكل البيانات", [
+    ["array", "مصفوفة: قائمة مرتبة من القيم.", "let a = [1, 2, 3];"],
+    ["object", "كائن: بيانات مرتبطة بأسماء (مفتاح وقيمة).", "{ name: \"Ali\", age: 20 }"],
+    ["stack", "مكدس: آخر ما دخل أول ما يخرج.", "stack.push(1); stack.pop();"],
+    ["queue", "طابور: أول ما دخل أول ما يخرج.", "queue.push(1); queue.shift();"],
+    ["index", "فهرس: رقم موضع العنصر، يبدأ من صفر.", "a[0] // 1"],
+    ["linked list", "قائمة مترابطة: عقد كل منها تشير إلى التالية.", "A -> B -> C"],
+    ["hash map", "خريطة تجزئة: مفتاح وقيمة للوصول السريع.", "map.get('id')"],
+    ["tree", "شجرة: بيانات مرتبة على شكل فروع.", "root -> left, right"],
+    ["sort", "ترتيب: ترتيب العناصر تصاعديًا أو تنازليًا.", "[3,1,2].sort()"],
+    ["set", "مجموعة: عناصر فريدة بلا تكرار.", "new Set([1,1,2])"]
+  ]],
+  ["تطوير التطبيقات", [
+    ["frontend", "الواجهة الأمامية: ما يراه المستخدم ويتفاعل معه.", "HTML, CSS, JavaScript"],
+    ["backend", "الخلفية: الجزء الذي يعمل على الخادم.", "Node.js, Python"],
+    ["framework", "إطار عمل: مجموعة أدوات جاهزة تسرّع بناء التطبيق.", "React, Django"],
+    ["library", "مكتبة: كود جاهز نستخدمه في مشروعنا.", "import lodash from \"lodash\";"],
+    ["version control", "التحكم في الإصدارات: تتبّع تغييرات الكود.", "git commit -m \"first\""],
+    ["component", "مكوّن: قطعة واجهة قابلة لإعادة الاستخدام.", "<Button />"],
+    ["routing", "توجيه: ربط الروابط بالصفحات.", "/home -> HomeView"],
+    ["state", "حالة: بيانات تتغير فتؤثر على الواجهة.", "const [count, setCount] = useState(0);"],
+    ["responsive", "متجاوب: واجهة تناسب كل أحجام الشاشات.", "@media (max-width: 600px)"],
+    ["testing", "اختبار: التأكد أن الكود يعمل كما ينبغي.", "expect(add(2,3)).toBe(5)"]
+  ]],
+  ["قواعد البيانات", [
+    ["database", "قاعدة بيانات: مكان منظّم لتخزين البيانات.", "users, orders, products"],
+    ["table", "جدول: صفوف وأعمدة تحمل نوعًا واحدًا من البيانات.", "users(id, name)"],
+    ["query", "استعلام: طلب بيانات من القاعدة.", "SELECT * FROM users;"],
+    ["primary key", "مفتاح أساسي: قيمة تميّز كل صف.", "id INT PRIMARY KEY"],
+    ["join", "ربط: دمج بيانات من جدولين.", "JOIN orders ON users.id = orders.user_id"],
+    ["index", "فهرس: يسرّع البحث في الجدول.", "CREATE INDEX idx_name ON users(name);"],
+    ["foreign key", "مفتاح أجنبي: يربط جدولًا بجدول آخر.", "user_id REFERENCES users(id)"],
+    ["SQL", "لغة الاستعلام: لغة التعامل مع قواعد البيانات العلائقية.", "SELECT name FROM users;"],
+    ["NoSQL", "قاعدة غير علائقية: تخزّن بيانات مرنة بلا جداول ثابتة.", "{ name: 'Ali' }"],
+    ["transaction", "معاملة: عمليات تنجح معًا أو تفشل معًا.", "BEGIN; UPDATE ...; COMMIT;"]
+  ]],
+  ["الإنترنت والشبكات", [
+    ["server", "خادم: حاسوب يستقبل الطلبات ويرد عليها.", "server.listen(3000);"],
+    ["client", "عميل: الجهاز أو المتصفح الذي يرسل الطلب.", "browser, mobile app"],
+    ["API", "واجهة برمجية: طريقة تتكلم بها البرامج مع بعضها.", "GET /api/users"],
+    ["IP address", "عنوان IP: عنوان الجهاز على الشبكة.", "192.168.1.1"],
+    ["protocol", "بروتوكول: قواعد متفق عليها لتبادل البيانات.", "HTTP, HTTPS"],
+    ["DNS", "نظام أسماء النطاقات: يحوّل اسم الموقع إلى عنوان IP.", "example.com -> 93.184.216.34"],
+    ["HTTP request", "طلب HTTP: رسالة من العميل إلى الخادم.", "GET /index.html HTTP/1.1"],
+    ["status code", "رمز الحالة: رقم يوضح نتيجة الطلب.", "200 OK, 404 Not Found"],
+    ["bandwidth", "عرض النطاق: كمية البيانات التي تمر في الثانية.", "100 Mbps"],
+    ["latency", "زمن التأخير: الوقت بين الطلب والاستجابة.", "ping -> 20 ms"]
+  ]],
+  ["الأمن السيبراني", [
+    ["encryption", "تشفير: تحويل البيانات لشكل لا يقرؤه إلا من يملك المفتاح.", "\"hello\" -> \"x9#kQ\""],
+    ["password hash", "تجزئة كلمة المرور: بصمة لا يمكن عكسها لتخزين كلمة المرور بأمان.", "sha256(\"pass\")"],
+    ["phishing", "تصيّد: رسالة مزيفة لسرقة بياناتك.", "fake-login-example.com"],
+    ["firewall", "جدار ناري: يمنع الاتصالات غير المسموحة.", "allow 443; deny 23;"],
+    ["two-factor", "مصادقة ثنائية: خطوتان للتحقق من الدخول.", "password + OTP code"],
+    ["malware", "برمجية خبيثة: برنامج يضر بالجهاز أو يسرق البيانات.", "trojan, ransomware"],
+    ["VPN", "شبكة افتراضية خاصة: تشفّر اتصالك وتخفي عنوانك.", "vpn.connect()"],
+    ["authentication", "مصادقة: التأكد من هوية المستخدم.", "verifyCredentials(user, pass)"],
+    ["authorization", "تفويض: تحديد ما يُسمح للمستخدم بفعله.", "if (role === 'admin') allow()"],
+    ["SQL injection", "حقن SQL: إدخال أوامر خبيثة عبر حقول الإدخال.", "' OR '1'='1"]
+  ]],
+  ["مصطلحات متقدمة", [
+    ["recursion", "تكرار ذاتي: دالة تستدعي نفسها.", "f(n) = n * f(n - 1)"],
+    ["cache", "ذاكرة مؤقتة: تخزين النتائج لتسريع الوصول إليها.", "cache.set(key, val)"],
+    ["async", "غير متزامن: تنفيذ مهمة دون إيقاف بقية البرنامج.", "const res = await fetch(url);"],
+    ["deploy", "نشر: إتاحة التطبيق للمستخدمين.", "npm run deploy"],
+    ["scalability", "قابلية التوسع: قدرة النظام على تحمّل مستخدمين أكثر.", "1k users -> 1M users"],
+    ["microservices", "خدمات مصغّرة: تطبيق مقسّم لخدمات صغيرة مستقلة.", "auth-service, billing-service"],
+    ["container", "حاوية: بيئة معزولة تشغّل التطبيق بإعداداته.", "docker run codelex-app"],
+    ["CI/CD", "تكامل ونشر مستمر: أتمتة الاختبار والنشر.", "push -> test -> deploy"],
+    ["machine learning", "تعلّم الآلة: تعليم الحاسوب من البيانات.", "model.fit(trainingData)"],
+    ["cloud", "حوسبة سحابية: استخدام خوادم عبر الإنترنت.", "Cloud Storage & Compute"]
+  ]]
+];
+
+const UI_TEXT = {
+  ar: {
+    dir: "rtl",
+    homeTitle: "الرئيسية",
+    homeSub: "تعلّم مصطلحات البرمجة",
+    day: "يوم",
+    totalTerms: "إجمالي المصطلحات",
+    learnedTerms: "مصطلحات تعلّمتها",
+    continueBtn: "تابع التعلّم",
+    nextTermPrefix: "المصطلح التالي:",
+    remainingHint: (rem) => rem > 0 ? `متبقٍ ${rem} مصطلحًا للوصول إلى 100%` : "أكملت جميع المصطلحات بنجاح!",
+    msgStart: "بداية رائعة! استمر في التعلّم",
+    msgMid: "تقدّم مميز! واصل خطوتك اليومية",
+    msgDone: "أكملت هذا المستوى! أحسنت.",
+    bannerPlaceholder: "مساحة مخصصة لإعلان البانر (Banner Ad)",
+    levels: "المستويات",
+    search: "ابحث عن مصطلح",
+    favorites: "المفضلة",
+    flashcards: "البطاقات التعليمية",
+    quiz: "اختبر نفسك",
+    stats: "إحصائياتي",
+    settings: "الإعدادات",
+    about: "حول التطبيق",
+    reset: "إعادة ضبط التقدم",
+    back: "‹ الرئيسية",
+    listen: "استمع",
+    slow: "بطيء",
+    learnedMark: "تعلّمتها · التالي",
+    prev: "السابق",
+    chooseLang: "اختر لغة التطبيق",
+    aboutText: "Codelex تطبيق تعليمي لتعلّم مصطلحات البرمجة بالإنجليزية مع أمثلة عملية، بعشرة مستويات ومئة مصطلح.",
+    author: "تأليف وتطوير",
+    notifications: "الإشعارات",
+    notifBody: "راجع مصطلحاتك بانتظام وحافظ على سلسلتك اليومية.",
+    streakInfo: (s) => `سلسلتك الحالية: ${s} يوم. التزم يوميًا للحفاظ عليها.`,
+    resetConfirm: "هل تريد إعادة ضبط التقدم؟",
+    resetDone: "تمت إعادة ضبط التقدم.",
+    levelNames: ["أساسيات البرمجة","المتغيرات وأنواع البيانات","الشروط والتكرار","الدوال والأوامر","هياكل البيانات","تطوير التطبيقات","قواعد البيانات","الإنترنت والشبكات","الأمن السيبراني","مصطلحات متقدمة"]
+  },
+  fr: {
+    dir: "ltr",
+    homeTitle: "Accueil",
+    homeSub: "Apprendre le vocabulaire tech",
+    day: "jour",
+    totalTerms: "Total des termes",
+    learnedTerms: "Termes appris",
+    continueBtn: "Continuer",
+    nextTermPrefix: "Terme suivant :",
+    remainingHint: (rem) => rem > 0 ? `${rem} termes restants pour atteindre 100%` : "Tous les termes sont terminés !",
+    msgStart: "Bon début ! Continuez l'apprentissage",
+    msgMid: "Belle progression ! Gardez le rythme",
+    msgDone: "Niveau terminé ! Bravo.",
+    bannerPlaceholder: "Emplacement réservé à la bannière publicitaire",
+    levels: "Niveaux",
+    search: "Rechercher un terme",
+    favorites: "Favoris",
+    flashcards: "Cartes mémoire",
+    quiz: "Quiz",
+    stats: "Statistiques",
+    settings: "Paramètres",
+    about: "À propos",
+    reset: "Réinitialiser",
+    back: "‹ Accueil",
+    listen: "Écouter",
+    slow: "Lent",
+    learnedMark: "Appris · Suivant",
+    prev: "Précédent",
+    chooseLang: "Choisissez la langue",
+    aboutText: "Codelex est une application dédiée au vocabulaire de la programmation : 10 niveaux et 100 termes avec exemples.",
+    author: "Créé et développé par",
+    notifications: "Notifications",
+    notifBody: "Révisez régulièrement pour maintenir votre série quotidienne.",
+    streakInfo: (s) => `Série actuelle : ${s} jour(s). Revenez chaque jour.`,
+    resetConfirm: "Réinitialiser toute votre progression ?",
+    resetDone: "Progression réinitialisée.",
+    levelNames: ["Bases de la programmation","Variables et types","Conditions et boucles","Fonctions","Structures de données","Développement d'apps","Bases de données","Internet et réseaux","Cybersécurité","Termes avancés"]
+  },
+  es: {
+    dir: "ltr",
+    homeTitle: "Inicio",
+    homeSub: "Aprende términos de programación",
+    day: "día",
+    totalTerms: "Total de términos",
+    learnedTerms: "Términos aprendidos",
+    continueBtn: "Continuar",
+    nextTermPrefix: "Siguiente término:",
+    remainingHint: (rem) => rem > 0 ? `Faltan ${rem} términos para llegar al 100%` : "¡Completaste todos los términos!",
+    msgStart: "¡Buen comienzo! Sigue aprendiendo",
+    msgMid: "¡Gran avance! Mantén el ritmo diario",
+    msgDone: "¡Nivel completado! Muy bien.",
+    bannerPlaceholder: "Espacio reservado para el banner publicitario",
+    levels: "Niveles",
+    search: "Buscar un término",
+    favorites: "Favoritos",
+    flashcards: "Tarjetas",
+    quiz: "Cuestionario",
+    stats: "Estadísticas",
+    settings: "Configuración",
+    about: "Acerca de",
+    reset: "Reiniciar progreso",
+    back: "‹ Inicio",
+    listen: "Escuchar",
+    slow: "Lento",
+    learnedMark: "Aprendido · Siguiente",
+    prev: "Anterior",
+    chooseLang: "Elige el idioma",
+    aboutText: "Codelex te ayuda a dominar vocabulario técnico de programación en 10 niveles y 100 términos con ejemplos.",
+    author: "Creado y desarrollado por",
+    notifications: "Notificaciones",
+    notifBody: "Repasa con frecuencia para mantener tu racha diaria.",
+    streakInfo: (s) => `Racha actual: ${s} día(s). Vuelve cada día.`,
+    resetConfirm: "¿Deseas reiniciar tu progreso?",
+    resetDone: "Progreso reiniciado.",
+    levelNames: ["Fundamentos","Variables y tipos","Condiciones y bucles","Funciones","Estructuras de datos","Desarrollo de apps","Bases de datos","Internet y redes","Ciberseguridad","Términos avanzados"]
+  }
+};
+
+let lang = localStorage.getItem("codelex_prev_lang") || "ar";
+let done = JSON.parse(localStorage.getItem("codelex_prev_done") || '{"0-0":1,"0-1":1,"0-2":1,"0-3":1,"0-4":1,"0-5":1,"0-6":1,"0-7":1,"0-8":1,"0-9":1,"1-0":1}');
+let favs = new Set(JSON.parse(localStorage.getItem("codelex_prev_favs") || "[]"));
+let streak = Number(localStorage.getItem("codelex_prev_streak") || "1");
+let view = "home";
+let lv = 0, ix = 0;
+let drawerOpen = false, levelsExpanded = false;
+let flashIdx = 0, flashOpen = false;
+let quizList = [], quizIdx = 0, quizScore = 0, quizDone = false;
+let toastMsg = "";
+
+const t = () => UI_TEXT[lang] || UI_TEXT.ar;
+const allTermsFlat = () => LEVELS_DATA.flatMap((lvl, li) => lvl[1].map((item, ti) => ({
+  li, ti, key: `${li}-${ti}`, en: item[0], ar: item[1], code: item[2]
+})));
+const learnedCount = () => Object.values(done).filter(Boolean).length;
+const totalCount = () => allTermsFlat().length;
+
+function persist() {
+  localStorage.setItem("codelex_prev_lang", lang);
+  localStorage.setItem("codelex_prev_done", JSON.stringify(done));
+  localStorage.setItem("codelex_prev_favs", JSON.stringify([...favs]));
+  localStorage.setItem("codelex_prev_streak", String(streak));
 }
-function note(s){const e=document.getElementById("sm");if(e)e.textContent=s}
-function say(r){
- const t=T[lv][ix].e;
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){note(tr("speechUnsupported"));return}
- const go=()=>{
-  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r;
-  const vs=speechSynthesis.getVoices();
-  const v=vs.find(x=>x.lang&&x.lang.replace("_","-")==="en-US")||vs.find(x=>x.lang&&x.lang.startsWith("en"));
-  if(v)u.voice=v;
-  u.onstart=()=>note("");
-  u.onerror=e=>note(tr("speechError"));
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+function speak(text, rate = 1) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = rate;
   speechSynthesis.speak(u);
- };
- speechSynthesis.cancel();
- if(speechSynthesis.getVoices().length===0){speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()};setTimeout(()=>{if(speechSynthesis.onvoiceschanged){speechSynthesis.onvoiceschanged=null;go()}},400)}else setTimeout(go,60);
-}
-function openLv(i){lv=i;ix=Math.min(cnt(i),T[i].length-1);view="lesson";render()}
-function learn(){S.done[key(lv,ix)]=1;save();if(ix<T[lv].length-1){ix++}else{view="levels"}render()}
-async function save(){
- try{localStorage.setItem("codelex",JSON.stringify(S))}catch(e){}
- try{if(FB&&FB.user)await FB.setDoc(FB.doc(FB.db,"users",FB.user.uid),{done:S.done})}catch(e){msg=tr("saveError");render()}
-}
-let FB=null;
-function authBar(){
- if(!FB)return '<div class="c" style="margin-bottom:12px">جاري تجهيز تسجيل الدخول...</div>';
- if(FB.user)return `<div class="c" style="margin-bottom:12px">مرحبًا ${esc(FB.user.displayName||FB.user.email||"")} <button class="sp" style="height:32px;margin:0 8px" onclick="logout()">خروج</button></div>`;
- return '<button class="btn" style="margin-bottom:14px" onclick="login()">الدخول بحساب جوجل</button>';
-}
-async function login(){
- try{await FB.signInWithPopup(FB.auth,new FB.GoogleAuthProvider())}
- catch(e){msg=tr("loginError")+(e.code||e.message);render()}
-}
-async function logout(){try{await FB.signOut(FB.auth)}catch(e){}}
-async function init(){
- try{const v=localStorage.getItem("codelex");if(v)S=JSON.parse(v)}catch(e){}
- render();
- const ready=()=>{
-  FB=window.FB;
-  FB.onAuthStateChanged(FB.auth,async u=>{
-   FB.user=u;
-   if(u){
-    try{const snap=await FB.getDoc(FB.doc(FB.db,"users",u.uid));
-     const d=snap.exists()?snap.data():{};
-     S={done:Object.assign({},S.done,d.done||{})};
-     await FB.setDoc(FB.doc(FB.db,"users",u.uid),{done:S.done});
-     msg=tr("saved");
-    }catch(e){msg=tr("readError")+(e.code||"")}
-   }else msg="";
-   render();
-  });
- };
- if(window.FB)ready();else window.addEventListener("fb-ready",ready);
 }
 
-/* Codelex multilingual drawer upgrade */
-const I18N = {
- ar: {
-  dir:"rtl", settings:"الإعدادات", language:"اللغة", about:"حول التطبيق",
-  levels:"المستويات", learnTerms:"تعلّم مصطلحات البرمجة", completed:"أنجزت",
-  terms:"مصطلحات", listen:"استمع", slow:"بطيء", learned:"تعلّمتها · التالي",
-  previous:"السابق", back:"‹ المستويات", login:"الدخول بحساب جوجل",
-  logout:"خروج", loading:"جاري تجهيز تسجيل الدخول...", welcome:"مرحبًا",
-  saved:"تقدّمك محفوظ في حسابك", saveError:"تعذّر الحفظ في حسابك",
-  loginError:"تعذّر الدخول: ", readError:"تعذّر قراءة بياناتك: ",
-  speechUnsupported:"هذا المتصفح لا يدعم النطق. افتح الرابط في Chrome أو Safari.",
-  speechError:"تعذّر تشغيل الصوت. جرّب فتح الرابط في Chrome أو Safari.",
-  author:"تأليف وتطوير", aboutText:"Codelex تطبيق تعليمي يساعدك على تعلّم مصطلحات البرمجة باللغة الإنجليزية وفهم معانيها واستخداماتها من خلال الشروحات والأمثلة البرمجية. يضم عشرة مستويات ومئة مصطلح، مع إمكانية متابعة التقدم والاستماع إلى النطق الإنجليزي.",
-  close:"إغلاق", account:"الحساب", chooseLanguage:"اختر لغة التطبيق",
-  tips:["👋 أهلًا بك في Codelex! كل مصطلح تتعلمه اليوم خطوة نحو الاحتراف 💻","🚀 كل خطأ برمجي تواجهه هو درس يقرّبك من الاحتراف.","🌱 لا تحتاج أن تعرف كل شيء اليوم، يكفي أن تتعلم مصطلحًا جديدًا.","🔥 الاستمرار أهم من السرعة. 10 دقائق يوميًا تصنع مبرمجًا.","🧠 من فهم المصطلحات فهم لغة البرمجة، ومن فهمها بنى ما يريد."],
-  levelsNames:["أساسيات البرمجة","المتغيرات وأنواع البيانات","الشروط والتكرار","الدوال والأوامر","هياكل البيانات","تطوير التطبيقات","قواعد البيانات","الإنترنت والشبكات","الأمن السيبراني","مصطلحات متقدمة"],
-  defs:{
-   algorithm:"خوارزمية: خطوات مرتبة لحل مشكلة معينة.",code:"كود: التعليمات التي يكتبها المبرمج ليفهمها الحاسوب.",bug:"خطأ برمجي: عيب يجعل البرنامج يعمل بشكل غير صحيح.",debug:"تصحيح الأخطاء: البحث عن الأخطاء البرمجية وإصلاحها.",compile:"ترجمة: تحويل الكود إلى لغة يفهمها الجهاز.",
-   variable:"متغير: مكان في الذاكرة يحمل اسمًا ويخزّن قيمة.",string:"نص: سلسلة من الحروف.",integer:"عدد صحيح: رقم بلا كسور.",boolean:"منطقي: قيمته صح أو خطأ فقط.",constant:"ثابت: قيمة لا تتغير بعد تحديدها.",
-   condition:"شرط: اختبار يحدد أي مسار يُنفَّذ.",else:"وإلا: ما يُنفَّذ إذا لم يتحقق الشرط.",loop:"حلقة تكرار: تكرار مجموعة أوامر عدة مرات.",while:"طالما: تكرار الأوامر ما دام الشرط صحيحًا.",break:"إيقاف: الخروج من الحلقة فورًا.",
-   function:"دالة: مجموعة أوامر لها اسم، تُكتب مرة وتُستدعى كلما احتجنا إليها.",parameter:"معامل: قيمة تستقبلها الدالة عند استدعائها.",return:"إرجاع: إخراج نتيجة من الدالة.",call:"استدعاء: تشغيل الدالة.",keyword:"كلمة محجوزة: كلمة لها معنى خاص في اللغة، لا تُستخدم اسمًا.",
-   array:"مصفوفة: قائمة مرتبة من القيم.",object:"كائن: بيانات مرتبطة بأسماء (مفتاح وقيمة).",stack:"مكدس: آخر ما دخل أول ما يخرج.",queue:"طابور: أول ما دخل أول ما يخرج.",index:"فهرس: رقم موضع العنصر، يبدأ من صفر.",
-   frontend:"الواجهة الأمامية: ما يراه المستخدم ويتفاعل معه.",backend:"الخلفية: الجزء الذي يعمل على الخادم.",framework:"إطار عمل: مجموعة أدوات جاهزة تسرّع بناء التطبيق.",library:"مكتبة: كود جاهز نستخدمه في مشروعنا.", "version control":"التحكم في الإصدارات: تتبّع تغييرات الكود.",
-   database:"قاعدة بيانات: مكان منظّم لتخزين البيانات.",table:"جدول: صفوف وأعمدة تحمل نوعًا واحدًا من البيانات.",query:"استعلام: طلب بيانات من القاعدة.","primary key":"مفتاح أساسي: قيمة تميّز كل صف.",join:"ربط: دمج بيانات من جدولين.",
-   server:"خادم: حاسوب يستقبل الطلبات ويرد عليها.",client:"عميل: الجهاز أو المتصفح الذي يرسل الطلب.",API:"واجهة برمجية: طريقة تتكلم بها البرامج مع بعضها.","IP address":"عنوان IP: عنوان الجهاز على الشبكة.",protocol:"بروتوكول: قواعد متفق عليها لتبادل البيانات.",
-   encryption:"تشفير: تحويل البيانات لشكل لا يقرؤه إلا من يملك المفتاح.","password hash":"تجزئة كلمة المرور: بصمة لا يمكن عكسها لتخزين كلمة المرور بأمان.",phishing:"تصيّد: رسالة مزيفة لسرقة بياناتك.",firewall:"جدار ناري: يمنع الاتصالات غير المسموحة.","two-factor":"مصادقة ثنائية: خطوتان للتحقق من الدخول.",
-   recursion:"تكرار ذاتي: دالة تستدعي نفسها.",cache:"ذاكرة مؤقتة: تخزين النتائج لتسريع الوصول إليها.",async:"غير متزامن: تنفيذ مهمة دون إيقاف بقية البرنامج.",deploy:"نشر: إتاحة التطبيق للمستخدمين.",scalability:"قابلية التوسع: قدرة النظام على تحمّل مستخدمين أكثر.",
-   syntax:"صياغة: قواعد كتابة الكود في اللغة.",IDE:"بيئة تطوير: برنامج لكتابة الكود وتشغيله.",comment:"تعليق: ملاحظة في الكود لا تُنفَّذ.",input:"مُدخَل: بيانات يستقبلها البرنامج.",output:"مُخرَج: ما يعرضه البرنامج.",
-   float:"عدد عشري: رقم فيه كسر.",null:"لا قيمة: المتغير فارغ عمدًا.",type:"نوع: تصنيف البيانات (نص، رقم...).",assign:"إسناد: وضع قيمة في متغير.",scope:"نطاق: المكان الذي يُرى فيه المتغير.",
-   operator:"معامل عملية: رمز يجري عملية.",switch:"اختيار متعدد: يختار من عدة حالات.",nested:"متداخل: شرط أو حلقة داخل أخرى.",iterate:"تكرار على العناصر: المرور على كل عنصر.","infinite loop":"حلقة لا نهائية: حلقة لا تتوقف أبدًا.",
-   argument:"وسيط: القيمة الفعلية الممرَّرة للدالة.",void:"بلا إرجاع: دالة لا ترجع قيمة.",callback:"دالة رجوع: دالة تُمرَّر لأخرى لتُنفَّذ لاحقًا.","arrow function":"دالة سهمية: صيغة مختصرة لكتابة الدالة.",method:"طريقة: دالة داخل كائن.",
-   "linked list":"قائمة مترابطة: عقد كل منها تشير إلى التالية.","hash map":"خريطة تجزئة: مفتاح وقيمة للوصول السريع.",tree:"شجرة: بيانات مرتبة على شكل فروع.",sort:"ترتيب: ترتيب العناصر تصاعديًا أو تنازليًا.",set:"مجموعة: عناصر فريدة بلا تكرار.",
-   component:"مكوّن: قطعة واجهة قابلة لإعادة الاستخدام.",routing:"توجيه: ربط الروابط بالصفحات.",state:"حالة: بيانات تتغير فتؤثر على الواجهة.",responsive:"متجاوب: واجهة تناسب كل أحجام الشاشات.",testing:"اختبار: التأكد أن الكود يعمل كما ينبغي.",
-   "foreign key":"مفتاح أجنبي: يربط جدولًا بجدول آخر.",SQL:"لغة الاستعلام: لغة التعامل مع قواعد البيانات العلائقية.",NoSQL:"قاعدة غير علائقية: تخزّن بيانات مرنة بلا جداول ثابتة.",transaction:"معاملة: عمليات تنجح معًا أو تفشل معًا.",
-   DNS:"نظام أسماء النطاقات: يحوّل اسم الموقع إلى عنوان IP.","HTTP request":"طلب HTTP: رسالة من العميل إلى الخادم.","status code":"رمز الحالة: رقم يوضح نتيجة الطلب.",bandwidth:"عرض النطاق: كمية البيانات التي تمر في الثانية.",latency:"زمن التأخير: الوقت بين الطلب والاستجابة.",
-   malware:"برمجية خبيثة: برنامج يضر بالجهاز أو يسرق البيانات.",VPN:"شبكة افتراضية خاصة: تشفّر اتصالك وتخفي عنوانك.",authentication:"مصادقة: التأكد من هوية المستخدم.",authorization:"تفويض: تحديد ما يُسمح للمستخدم بفعله.","SQL injection":"حقن SQL: إدخال أوامر خبيثة عبر حقول الإدخال.",
-   microservices:"خدمات مصغّرة: تطبيق مقسّم لخدمات صغيرة مستقلة.",container:"حاوية: بيئة معزولة تشغّل التطبيق بإعداداته.","CI/CD":"تكامل ونشر مستمر: أتمتة الاختبار والنشر.","machine learning":"تعلّم الآلة: تعليم الحاسوب من البيانات.",cloud:"حوسبة سحابية: استخدام خوادم عبر الإنترنت."
-  }
- },
- fr: {
-  dir:"ltr",settings:"Paramètres",language:"Langue",about:"À propos",levels:"Niveaux",learnTerms:"Apprendre le vocabulaire de la programmation",completed:"Vous avez appris",terms:"termes",listen:"Écouter",slow:"Lent",learned:"Appris · Suivant",previous:"Précédent",back:"‹ Niveaux",login:"Se connecter avec Google",logout:"Déconnexion",loading:"Préparation de la connexion...",welcome:"Bienvenue",saved:"Votre progression est enregistrée dans votre compte",saveError:"Impossible d'enregistrer dans votre compte",loginError:"Connexion impossible : ",readError:"Impossible de lire vos données : ",speechUnsupported:"La synthèse vocale n'est pas prise en charge. Ouvrez ce lien dans Chrome ou Safari.",speechError:"La lecture audio a échoué. Essayez Chrome ou Safari.",author:"Créé et développé par",aboutText:"Codelex est une application éducative qui aide à apprendre le vocabulaire anglais de la programmation, à comprendre ses définitions et ses usages grâce à des explications et des exemples de code. Elle comprend dix niveaux et cent termes, avec suivi de progression et prononciation anglaise.",close:"Fermer",account:"Compte",chooseLanguage:"Choisissez la langue de l'application",
-  tips:["👋 Bienvenue sur Codelex ! Chaque terme appris vous rapproche de votre objectif 💻","🚀 Chaque erreur de programmation est une occasion d'apprendre.","🌱 Vous n'avez pas besoin de tout savoir aujourd'hui : apprenez un nouveau terme.","🔥 La régularité compte plus que la vitesse. Dix minutes par jour font la différence.","🧠 Comprendre les termes, c'est mieux comprendre le langage de la programmation."],
-  levelsNames:["Bases de la programmation","Variables et types de données","Conditions et boucles","Fonctions et instructions","Structures de données","Développement d'applications","Bases de données","Internet et réseaux","Cybersécurité","Termes avancés"],
-  defs:{
-   algorithm:"Algorithme : suite d'étapes ordonnées pour résoudre un problème.",code:"Code : instructions écrites par le programmeur pour l'ordinateur.",bug:"Bug : défaut qui provoque un fonctionnement incorrect du programme.",debug:"Débogage : recherche et correction des erreurs du programme.",compile:"Compiler : transformer le code en une forme compréhensible par la machine.",
-   variable:"Variable : emplacement mémoire nommé qui stocke une valeur.",string:"Chaîne : suite de caractères.",integer:"Entier : nombre sans partie décimale.",boolean:"Booléen : valeur vraie ou fausse.",constant:"Constante : valeur qui ne change pas après sa définition.",
-   condition:"Condition : test qui détermine le chemin à exécuter.",else:"Sinon : instructions exécutées si la condition n'est pas satisfaite.",loop:"Boucle : répétition d'un ensemble d'instructions.",while:"Tant que : répète les instructions tant que la condition est vraie.",break:"Interruption : sortie immédiate d'une boucle.",
-   function:"Fonction : ensemble nommé d'instructions réutilisable.",parameter:"Paramètre : valeur reçue par une fonction lors de son appel.",return:"Retour : renvoi d'un résultat par une fonction.",call:"Appel : exécution d'une fonction.",keyword:"Mot-clé : mot réservé ayant un sens spécial dans le langage.",
-   array:"Tableau : liste ordonnée de valeurs.",object:"Objet : données associées sous forme de clés et de valeurs.",stack:"Pile : dernier entré, premier sorti.",queue:"File : premier entré, premier sorti.",index:"Indice : position d'un élément, à partir de zéro.",
-   frontend:"Front-end : partie visible avec laquelle l'utilisateur interagit.",backend:"Back-end : partie de l'application exécutée côté serveur.",framework:"Cadre de développement : outils prêts à accélérer la création d'une application.",library:"Bibliothèque : code réutilisable intégré à un projet.","version control":"Gestion de versions : suivi des modifications du code.",
-   database:"Base de données : espace organisé pour stocker des informations.",table:"Table : lignes et colonnes contenant des données.",query:"Requête : demande de données à la base.","primary key":"Clé primaire : valeur qui identifie chaque ligne.",join:"Jointure : combinaison de données provenant de plusieurs tables.",
-   server:"Serveur : ordinateur qui reçoit et traite des requêtes.",client:"Client : appareil ou navigateur qui envoie une requête.",API:"Interface de programmation : moyen de communication entre logiciels.","IP address":"Adresse IP : adresse d'un appareil sur un réseau.",protocol:"Protocole : règles convenues pour échanger des données.",
-   encryption:"Chiffrement : transformation des données pour les rendre lisibles uniquement avec une clé.","password hash":"Hachage du mot de passe : empreinte utilisée pour stocker un mot de passe de façon sûre.",phishing:"Hameçonnage : message frauduleux destiné à voler des données.",firewall:"Pare-feu : bloque les connexions non autorisées.","two-factor":"Authentification à deux facteurs : deux étapes pour vérifier une connexion.",
-   recursion:"Récursivité : fonction qui s'appelle elle-même.",cache:"Cache : stockage temporaire de résultats pour accélérer l'accès.",async:"Asynchrone : exécution d'une tâche sans bloquer le reste du programme.",deploy:"Déployer : rendre une application accessible aux utilisateurs.",scalability:"Évolutivité : capacité d'un système à supporter davantage d'utilisateurs.",
-   syntax:"Syntaxe : règles d'écriture du code dans un langage.",IDE:"Environnement de développement : logiciel pour écrire et exécuter du code.",comment:"Commentaire : note dans le code qui n'est pas exécutée.",input:"Entrée : données reçues par le programme.",output:"Sortie : résultat affiché par le programme.",
-   float:"Nombre flottant : nombre avec une partie décimale.",null:"Valeur nulle : absence de valeur intentionnelle.",type:"Type : catégorie d'une donnée.",assign:"Affectation : attribution d'une valeur à une variable.",scope:"Portée : zone où une variable est accessible.",
-   operator:"Opérateur : symbole qui effectue une opération.",switch:"Sélection multiple : choix parmi plusieurs cas.",nested:"Imbriqué : condition ou boucle placée dans une autre.",iterate:"Itérer : parcourir les éléments un par un.","infinite loop":"Boucle infinie : boucle qui ne s'arrête jamais.",
-   argument:"Argument : valeur réellement transmise à une fonction.",void:"Void : fonction qui ne renvoie aucune valeur.",callback:"Fonction de rappel : fonction transmise à une autre pour être exécutée plus tard.","arrow function":"Fonction fléchée : écriture concise d'une fonction.",method:"Méthode : fonction appartenant à un objet.",
-   "linked list":"Liste chaînée : éléments dont chacun pointe vers le suivant.","hash map":"Table de hachage : association clé-valeur pour un accès rapide.",tree:"Arbre : données organisées en branches.",sort:"Tri : classement des éléments dans un ordre.",set:"Ensemble : collection d'éléments uniques.",
-   component:"Composant : élément d'interface réutilisable.",routing:"Routage : association des adresses aux pages.",state:"État : données dont la modification affecte l'interface.",responsive:"Adaptatif : interface qui s'ajuste aux tailles d'écran.",testing:"Test : vérification du bon fonctionnement du code.",
-   "foreign key":"Clé étrangère : relie une table à une autre.",SQL:"Langage de requête des bases de données relationnelles.",NoSQL:"Base non relationnelle : stockage flexible sans schéma tabulaire fixe.",transaction:"Transaction : opérations validées ensemble ou annulées ensemble.",
-   DNS:"Système de noms de domaine : convertit un nom de site en adresse IP.","HTTP request":"Requête HTTP : message envoyé du client au serveur.","status code":"Code d'état : nombre indiquant le résultat d'une requête.",bandwidth:"Bande passante : quantité de données transférées par seconde.",latency:"Latence : délai entre la demande et la réponse.",
-   malware:"Logiciel malveillant : programme qui endommage un appareil ou vole des données.",VPN:"Réseau privé virtuel : chiffre la connexion et masque l'adresse réseau.",authentication:"Authentification : vérification de l'identité d'un utilisateur.",authorization:"Autorisation : définition des actions permises à un utilisateur.","SQL injection":"Injection SQL : insertion de commandes malveillantes via des champs de saisie.",
-   microservices:"Microservices : application divisée en petits services indépendants.",container:"Conteneur : environnement isolé qui exécute une application.","CI/CD":"Intégration et déploiement continus : automatisation des tests et du déploiement.","machine learning":"Apprentissage automatique : apprentissage d'un ordinateur à partir de données.",cloud:"Informatique en nuage : utilisation de serveurs via Internet."
-  }
- },
- es: {
-  dir:"ltr",settings:"Configuración",language:"Idioma",about:"Acerca de",levels:"Niveles",learnTerms:"Aprende vocabulario de programación",completed:"Has aprendido",terms:"términos",listen:"Escuchar",slow:"Lento",learned:"Aprendido · Siguiente",previous:"Anterior",back:"‹ Niveles",login:"Iniciar sesión con Google",logout:"Cerrar sesión",loading:"Preparando el inicio de sesión...",welcome:"Bienvenido",saved:"Tu progreso está guardado en tu cuenta",saveError:"No se pudo guardar en tu cuenta",loginError:"No se pudo iniciar sesión: ",readError:"No se pudieron leer tus datos: ",speechUnsupported:"Este navegador no admite la síntesis de voz. Abre el enlace en Chrome o Safari.",speechError:"No se pudo reproducir el audio. Prueba Chrome o Safari.",author:"Creado y desarrollado por",aboutText:"Codelex es una aplicación educativa que ayuda a aprender términos de programación en inglés y comprender sus significados y usos mediante explicaciones y ejemplos de código. Incluye diez niveles y cien términos, seguimiento del progreso y pronunciación en inglés.",close:"Cerrar",account:"Cuenta",chooseLanguage:"Elige el idioma de la aplicación",
-  tips:["👋 ¡Te damos la bienvenida a Codelex! Cada término que aprendes te acerca a tu objetivo 💻","🚀 Cada error de programación es una oportunidad para aprender.","🌱 No necesitas saberlo todo hoy; aprende un término nuevo.","🔥 La constancia importa más que la velocidad. Diez minutos al día marcan la diferencia.","🧠 Comprender los términos ayuda a comprender el lenguaje de programación."],
-  levelsNames:["Fundamentos de programación","Variables y tipos de datos","Condiciones y bucles","Funciones e instrucciones","Estructuras de datos","Desarrollo de aplicaciones","Bases de datos","Internet y redes","Ciberseguridad","Términos avanzados"],
-  defs:{
-   algorithm:"Algoritmo: pasos ordenados para resolver un problema.",code:"Código: instrucciones que el programador escribe para el ordenador.",bug:"Error: defecto que hace que el programa funcione incorrectamente.",debug:"Depuración: búsqueda y corrección de errores del programa.",compile:"Compilar: transformar el código en una forma que la máquina pueda entender.",
-   variable:"Variable: espacio de memoria con nombre que almacena un valor.",string:"Cadena: secuencia de caracteres.",integer:"Entero: número sin parte decimal.",boolean:"Booleano: valor verdadero o falso.",constant:"Constante: valor que no cambia después de definirse.",
-   condition:"Condición: prueba que determina qué ruta se ejecuta.",else:"Si no: instrucciones que se ejecutan cuando la condición no se cumple.",loop:"Bucle: repetición de un conjunto de instrucciones.",while:"Mientras: repite instrucciones mientras la condición sea verdadera.",break:"Interrupción: salida inmediata de un bucle.",
-   function:"Función: conjunto de instrucciones con nombre que puede reutilizarse.",parameter:"Parámetro: valor que recibe una función al ser llamada.",return:"Retorno: resultado que devuelve una función.",call:"Llamada: ejecución de una función.",keyword:"Palabra reservada: palabra con significado especial en el lenguaje.",
-   array:"Arreglo: lista ordenada de valores.",object:"Objeto: datos asociados mediante claves y valores.",stack:"Pila: el último en entrar es el primero en salir.",queue:"Cola: el primero en entrar es el primero en salir.",index:"Índice: posición de un elemento, comenzando en cero.",
-   frontend:"Front-end: parte visible con la que interactúa el usuario.",backend:"Back-end: parte de la aplicación que funciona en el servidor.",framework:"Marco de trabajo: herramientas preparadas para acelerar el desarrollo.",library:"Biblioteca: código reutilizable que se incorpora a un proyecto.","version control":"Control de versiones: seguimiento de los cambios del código.",
-   database:"Base de datos: lugar organizado para almacenar información.",table:"Tabla: filas y columnas que contienen datos.",query:"Consulta: solicitud de datos a la base.","primary key":"Clave primaria: valor que identifica cada fila.",join:"Unión: combinación de datos de varias tablas.",
-   server:"Servidor: ordenador que recibe y responde solicitudes.",client:"Cliente: dispositivo o navegador que envía una solicitud.",API:"Interfaz de programación: forma de comunicación entre programas.","IP address":"Dirección IP: dirección de un dispositivo en la red.",protocol:"Protocolo: reglas acordadas para intercambiar datos.",
-   encryption:"Cifrado: transformación de datos para que solo puedan leerse con una clave.","password hash":"Hash de contraseña: huella usada para almacenar contraseñas de forma segura.",phishing:"Suplantación: mensaje falso para robar datos.",firewall:"Cortafuegos: bloquea conexiones no permitidas.","two-factor":"Autenticación de dos factores: dos pasos para verificar el acceso.",
-   recursion:"Recursividad: función que se llama a sí misma.",cache:"Caché: almacenamiento temporal de resultados para acelerar el acceso.",async:"Asíncrono: ejecutar una tarea sin detener el resto del programa.",deploy:"Desplegar: poner una aplicación a disposición de los usuarios.",scalability:"Escalabilidad: capacidad del sistema para admitir más usuarios.",
-   syntax:"Sintaxis: reglas para escribir código en un lenguaje.",IDE:"Entorno de desarrollo: programa para escribir y ejecutar código.",comment:"Comentario: nota en el código que no se ejecuta.",input:"Entrada: datos que recibe el programa.",output:"Salida: resultado que muestra el programa.",
-   float:"Número decimal: número con parte fraccionaria.",null:"Nulo: ausencia intencional de valor.",type:"Tipo: categoría de un dato.",assign:"Asignar: dar un valor a una variable.",scope:"Ámbito: zona donde una variable está disponible.",
-   operator:"Operador: símbolo que realiza una operación.",switch:"Selección múltiple: elige entre varios casos.",nested:"Anidado: condición o bucle dentro de otro.",iterate:"Iterar: recorrer los elementos uno por uno.","infinite loop":"Bucle infinito: bucle que nunca termina.",
-   argument:"Argumento: valor real que se pasa a una función.",void:"Void: función que no devuelve ningún valor.",callback:"Función de retorno: función pasada a otra para ejecutarse después.","arrow function":"Función flecha: forma abreviada de escribir una función.",method:"Método: función que pertenece a un objeto.",
-   "linked list":"Lista enlazada: elementos donde cada uno apunta al siguiente.","hash map":"Mapa hash: pares clave-valor para acceder rápidamente.",tree:"Árbol: datos organizados en ramas.",sort:"Ordenar: colocar elementos en un orden determinado.",set:"Conjunto: colección de elementos únicos.",
-   component:"Componente: pieza de interfaz que puede reutilizarse.",routing:"Enrutamiento: asociación de direcciones con páginas.",state:"Estado: datos cuyo cambio afecta a la interfaz.",responsive:"Adaptable: interfaz que se ajusta a distintos tamaños de pantalla.",testing:"Pruebas: comprobación de que el código funciona correctamente.",
-   "foreign key":"Clave externa: conecta una tabla con otra.",SQL:"Lenguaje de consulta para bases de datos relacionales.",NoSQL:"Base no relacional: almacena datos flexibles sin tablas fijas.",transaction:"Transacción: operaciones que se confirman o cancelan juntas.",
-   DNS:"Sistema de nombres de dominio: convierte el nombre de un sitio en una dirección IP.","HTTP request":"Solicitud HTTP: mensaje del cliente al servidor.","status code":"Código de estado: número que indica el resultado de una solicitud.",bandwidth:"Ancho de banda: cantidad de datos transferidos por segundo.",latency:"Latencia: tiempo entre la solicitud y la respuesta.",
-   malware:"Software malicioso: programa que daña el dispositivo o roba datos.",VPN:"Red privada virtual: cifra la conexión y oculta la dirección de red.",authentication:"Autenticación: verificación de la identidad del usuario.",authorization:"Autorización: determina qué acciones puede realizar un usuario.","SQL injection":"Inyección SQL: inserción de comandos maliciosos mediante campos de entrada.",
-   microservices:"Microservicios: aplicación dividida en pequeños servicios independientes.",container:"Contenedor: entorno aislado que ejecuta una aplicación.","CI/CD":"Integración y entrega continuas: automatización de pruebas y despliegues.","machine learning":"Aprendizaje automático: enseñar al ordenador a partir de datos.",cloud:"Computación en la nube: uso de servidores a través de Internet."
-  }
- }
-};
-let appLang = "ar";
-try { const savedLang=localStorage.getItem("codelex-language"); if(["ar","fr","es"].includes(savedLang)) appLang=savedLang; } catch(e){}
-const tr=(key)=>I18N[appLang][key] || I18N.ar[key] || key;
-function setLanguage(lang){
- if(!["ar","fr","es"].includes(lang)) return;
- appLang=lang;
- try{localStorage.setItem("codelex-language",lang)}catch(e){}
- document.documentElement.lang=lang;
- document.documentElement.dir=I18N[lang].dir;
- render();
-}
-function openDrawer(){const d=document.getElementById("codelexDrawer"),o=document.getElementById("codelexOverlay");if(d&&o){d.classList.add("open");o.classList.add("open")}}
-function closeDrawer(){const d=document.getElementById("codelexDrawer"),o=document.getElementById("codelexOverlay");if(d&&o){d.classList.remove("open");o.classList.remove("open")}}
-function drawerMarkup(){
- const user=FB&&FB.user;
- const avatar=user&&user.photoURL?`<img class="drawer-avatar" src="${esc(user.photoURL)}" referrerpolicy="no-referrer" alt="">`:`<div class="drawer-avatar placeholder">👤</div>`;
- const identity=user?`<div class="drawer-name">${esc(user.displayName||user.email||"")}</div><div class="drawer-email">${esc(user.email||"")}</div>`:`<div class="drawer-name">${esc(tr("account"))}</div><button class="drawer-login" onclick="login();closeDrawer()">${esc(tr("login"))}</button>`;
- return `<div id="codelexOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
- <aside id="codelexDrawer" class="drawer">
- <div class="drawer-head"><strong>Codelex</strong><button class="drawer-close" onclick="closeDrawer()" aria-label="${esc(tr("close"))}">×</button></div>
- <div class="drawer-profile">${avatar}<div class="drawer-user">${identity}</div></div>
- <button class="drawer-item" onclick="closeDrawer();showSettings()">⚙️ <span>${esc(tr("settings"))}</span></button>
- <button class="drawer-item" onclick="closeDrawer();showAbout()">ⓘ <span>${esc(tr("about"))}</span></button>
- <div class="drawer-section">${esc(tr("language"))}</div>
- <div class="lang-options">
- <button class="lang-choice ${appLang==="ar"?"selected":""}" onclick="setLanguage('ar')">🇸🇦 العربية</button>
- <button class="lang-choice ${appLang==="fr"?"selected":""}" onclick="setLanguage('fr')">🇫🇷 Français</button>
- <button class="lang-choice ${appLang==="es"?"selected":""}" onclick="setLanguage('es')">🇪🇸 Español</button>
- </div>
- ${user?`<button class="drawer-logout" onclick="logout();closeDrawer()">${esc(tr("logout"))}</button>`:""}
- </aside>`;
-}
-function shell(content){
- return `<header class="app-header"><button class="menu-button" onclick="openDrawer()" aria-label="Menu">☰</button><strong>Codelex</strong></header>${drawerMarkup()}${content}`;
-}
-function showSettings(){
- view="settings";render();
-}
-function showAbout(){
- view="about";render();
-}
-function render(){
- document.documentElement.lang=appLang;document.documentElement.dir=I18N[appLang].dir;
- let content="";
- if(view==="settings"){
-  content=`<div class="top"><button onclick="view='levels';render()">${tr("back")}</button></div><section class="card"><h2>${tr("settings")}</h2><p>${tr("chooseLanguage")}</p><div class="settings-langs"><button class="lang-choice ${appLang==="ar"?"selected":""}" onclick="setLanguage('ar')">🇸🇦 العربية</button><button class="lang-choice ${appLang==="fr"?"selected":""}" onclick="setLanguage('fr')">🇫🇷 Français</button><button class="lang-choice ${appLang==="es"?"selected":""}" onclick="setLanguage('es')">🇪🇸 Español</button></div></section>`;
- }else if(view==="about"){
-  content=`<div class="top"><button onclick="view='levels';render()">${tr("back")}</button></div><section class="card about-card"><div class="about-logo">Codelex</div><h2>${tr("about")}</h2><p>${tr("aboutText")}</p><div class="about-author"><small>${tr("author")}</small><strong>Mr Abbas</strong></div></section>`;
- }else if(view==="levels"){
-  const tot=Object.keys(S.done).length;
-  content=`<h1>Codelex</h1>${authBar()}<div class="sub">${tr("learnTerms")} · ${tr("completed")} ${tot} ${tr("terms")} / ${T.flat().length}</div>`+
-   L.map((l,i)=>`<button class="row" onclick="openLv(${i})"><span class="n">${i+1}</span><span style="flex:1"><div class="t">${esc(I18N[appLang].levelsNames[i])}</div><div class="c">${cnt(i)}/${T[i].length} ${tr("terms")}</div><div class="bar"><i style="width:${cnt(i)/T[i].length*100}%"></i></div></span></button>`).join("")+`<div id="st">${esc(msg)}</div>`;
- }else{
-  const t=T[lv][ix],done=S.done[key(lv,ix)];
-  const definition=I18N[appLang].defs[t.e]||t.d;
-  content=`<div class="top"><button onclick="view='levels';render()">${tr("back")}</button><span>${tr("levels")} ${lv+1} · ${ix+1}/${T[lv].length}</span></div>
-   <div class="card"><div class="term en">${esc(t.e)}</div><button class="sp" onclick="say(1)">🔊 ${tr("listen")}</button><button class="sp" onclick="say(0.5)">🐢 ${tr("slow")}</button><div id="sm" class="c" style="margin-bottom:8px"></div><div style="font-size:20px;line-height:1.8">${esc(definition)}</div>${t.c?`<pre>${esc(t.c)}</pre>`:""}</div>
-   <button class="btn" onclick="learn()">${done?"✓ ":""}${tr("learned")}</button>
-   ${ix>0?`<button class="btn ghost" onclick="ix--;render()">${tr("previous")}</button>`:""}<div id="st">${esc(msg)}</div>`;
- }
- el(shell(content));
-}
-function authBar(){
- if(!FB)return `<div class="c" style="margin-bottom:12px">${tr("loading")}</div>`;
- if(FB.user)return `<div class="c" style="margin-bottom:12px">${tr("welcome")} ${esc(FB.user.displayName||FB.user.email||"")}</div>`;
- return `<button class="btn" style="margin-bottom:14px" onclick="login()">${tr("login")}</button>`;
+function getNextTarget() {
+  const flat = allTermsFlat();
+  const next = flat.find(item => !done[item.key]);
+  return next || flat[0];
 }
 
-init();
-</script>
-<script>
-const tips=I18N[appLang].tips;
-function closeWelcome(){const w=document.getElementById("welcome");if(w)w.style.display="none";}
-function showWelcome(){
- let i=0;
- try{i=parseInt(localStorage.getItem("tipIndex")||"0",10);if(isNaN(i)||i>=tips.length||i<0)i=0;localStorage.setItem("tipIndex",String((i+1)%tips.length))}catch(e){i=0}
- const w=document.getElementById("welcome");
- document.getElementById("welcomeText").textContent=tips[i];
- w.dir=I18N[appLang].dir;
- document.getElementById("welcomeStart").textContent=appLang==="ar"?"ابدأ":appLang==="fr"?"Commencer":"Empezar";
- w.style.display="flex";
+function openLesson(li, ti) {
+  lv = li;
+  ix = ti;
+  view = "lesson";
+  drawerOpen = false;
+  toastMsg = "";
+  render();
 }
-showWelcome();
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const app=initializeApp({
-  apiKey: "AIzaSyCWeVrr7TBpsaCgXemxAdoMyfkg3J58w2o",
-  authDomain: "codelex-2026.firebaseapp.com",
-  projectId: "codelex-2026",
-  storageBucket: "codelex-2026.firebasestorage.app",
-  messagingSenderId: "903017086619",
-  appId: "1:903017086619:web:bbf06ec4db8b537786103e"
-});
-window.FB={auth:getAuth(app),db:getFirestore(app),GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,doc,getDoc,setDoc,user:null};
-window.dispatchEvent(new Event("fb-ready"));
-</script>
- <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
+
+function markLearnedAndNext() {
+  const k = `${lv}-${ix}`;
+  if (!done[k]) {
+    done[k] = 1;
+    persist();
+    toastMsg = `${t().learnedTerms}: ${learnedCount()}/${totalCount()}`;
+  }
+  const lvlTerms = LEVELS_DATA[lv][1];
+  if (ix < lvlTerms.length - 1) {
+    ix++;
+  } else {
+    view = "home";
+  }
+  render();
 }
- </script>
 
-<script>
-/* Codelex feature upgrade — add this script immediately before </body> in index.html */
-(function () {
-  const extra = {
-    ar: {
-      home:"الرئيسية", levels:"المستويات", search:"ابحث عن مصطلح", favorites:"المفضلة",
-      flashcards:"البطاقات التعليمية", quiz:"اختبر نفسك", stats:"إحصائياتي",
-      continue:"تابع التعلّم", challenge:"تحدّي اليوم", challengeText:"تعلّم 3 مصطلحات جديدة اليوم.",
-      total:"إجمالي المصطلحات", learned:"مصطلحات تعلّمتها", rate:"نسبة الإنجاز",
-      addFav:"أضف إلى المفضلة", removeFav:"إزالة من المفضلة", noFav:"لا توجد مصطلحات في المفضلة بعد.",
-      reveal:"اكشف المعنى", next:"التالي", start:"ابدأ الاختبار", question:"السؤال",
-      finish:"إنهاء الاختبار", score:"نتيجتك", correct:"إجابة صحيحة", streak:"سلسلة التعلّم",
-      days:"أيام", today:"اليوم", back:"رجوع", noResults:"لا توجد نتائج مطابقة.",
-      choose:"اختر الإجابة الصحيحة", allDone:"أكملت هذا المستوى! أحسنت.", examTitle:"اختبار اجتياز المستوى الأول", examIntro:"أجب عن 10 أسئلة. تحتاج إلى 5 إجابات صحيحة على الأقل (50%) للانتقال إلى المستوى الثاني.", examPass:"أحسنت! اجتزت الاختبار، تم فتح المستوى الثاني.", examFail:"لم تحقق درجة النجاح. ستعيد المستوى الأول من البداية.", passLevel:"اجتز الاختبار", locked:"مغلق حتى اجتياز اختبار المستوى الأول", retryExam:"إعادة الاختبار",
-      level:"المستوى", terms:"مصطلح", menu:"القائمة", reset:"إعادة ضبط التقدم", resetConfirm:"هل أنت متأكد؟ سيتم حذف كل المصطلحات التي تعلمتها وإعادة التقدم إلى الصفر.", resetDone:"تمت إعادة ضبط تقدمك. يمكنك البدء من جديد.", review:"المراجعة الذكية", reviewEmpty:"لا توجد مصطلحات مستحقة للمراجعة الآن. أحسنت!", reviewAgain:"أحتاج إلى مراجعة", reviewKnown:"أتقنت المصطلح", reviewDue:"مصطلحات للمراجعة", achievements:"إنجازاتك", badgeFirst:"البداية", badgeFirstDesc:"تعلّم أول مصطلح", badgeTen:"متعلّم نشيط", badgeTenDesc:"تعلّم 10 مصطلحات", badgeHalf:"نصف الطريق", badgeHalfDesc:"تعلّم نصف المصطلحات", badgeAll:"خبير Codelex", badgeAllDesc:"أكمل جميع المصطلحات", badgeStreak:"مواظب", badgeStreakDesc:"حافظ على سلسلة 7 أيام", badgeQuiz:"متفوّق", badgeQuizDesc:"احصل على 80% في اختبار",
-    },
-    fr: {
-      home:"Accueil", levels:"Niveaux", search:"Rechercher un terme", favorites:"Favoris",
-      flashcards:"Cartes mémoire", quiz:"Quiz", stats:"Mes statistiques",
-      continue:"Continuer", challenge:"Défi du jour", challengeText:"Apprenez 3 nouveaux termes aujourd'hui.",
-      total:"Nombre total de termes", learned:"Termes appris", rate:"Progression",
-      addFav:"Ajouter aux favoris", removeFav:"Retirer des favoris", noFav:"Aucun favori pour le moment.",
-      reveal:"Afficher la définition", next:"Suivant", start:"Commencer le quiz", question:"Question",
-      finish:"Terminer le quiz", score:"Votre résultat", correct:"Bonne réponse", streak:"Série d'apprentissage",
-      days:"jours", today:"Aujourd'hui", back:"Retour", noResults:"Aucun résultat.",
-      choose:"Choisissez la bonne réponse", allDone:"Niveau terminé ! Bravo.", examTitle:"Test de validation du niveau 1", examIntro:"Répondez à 10 questions. Il faut au moins 5 bonnes réponses (50 %) pour débloquer le niveau 2.", examPass:"Bravo ! Test réussi, le niveau 2 est débloqué.", examFail:"Score insuffisant. Vous devez recommencer le niveau 1.", passLevel:"Passer le test", locked:"Verrouillé jusqu’à la réussite du test du niveau 1", retryExam:"Recommencer le test",
-      level:"Niveau", terms:"termes", menu:"Menu", reset:"Réinitialiser la progression", resetConfirm:"Êtes-vous sûr ? Tous les termes appris seront supprimés et la progression remise à zéro.", resetDone:"Votre progression a été réinitialisée.", review:"Révision intelligente", reviewEmpty:"Aucun terme à réviser pour le moment. Bravo !", reviewAgain:"À revoir", reviewKnown:"Je maîtrise", reviewDue:"Termes à réviser", achievements:"Vos réussites", badgeFirst:"Départ", badgeFirstDesc:"Apprenez votre premier terme", badgeTen:"Apprenant actif", badgeTenDesc:"Apprenez 10 termes", badgeHalf:"Mi-parcours", badgeHalfDesc:"Apprenez la moitié des termes", badgeAll:"Expert Codelex", badgeAllDesc:"Terminez tous les termes", badgeStreak:"Régulier", badgeStreakDesc:"Atteignez une série de 7 jours", badgeQuiz:"Excellent", badgeQuizDesc:"Obtenez 80 % à un quiz",
-    },
-    es: {
-      home:"Inicio", levels:"Niveles", search:"Buscar un término", favorites:"Favoritos",
-      flashcards:"Tarjetas", quiz:"Cuestionario", stats:"Mis estadísticas",
-      continue:"Continuar aprendiendo", challenge:"Reto de hoy", challengeText:"Aprende 3 términos nuevos hoy.",
-      total:"Total de términos", learned:"Términos aprendidos", rate:"Progreso",
-      addFav:"Añadir a favoritos", removeFav:"Quitar de favoritos", noFav:"Todavía no hay favoritos.",
-      reveal:"Mostrar definición", next:"Siguiente", start:"Comenzar cuestionario", question:"Pregunta",
-      finish:"Finalizar cuestionario", score:"Tu resultado", correct:"Respuesta correcta", streak:"Racha de aprendizaje",
-      days:"días", today:"Hoy", back:"Volver", noResults:"No hay resultados.",
-      choose:"Elige la respuesta correcta", allDone:"¡Nivel completado! Muy bien.", examTitle:"Prueba para aprobar el nivel 1", examIntro:"Responde 10 preguntas. Necesitas al menos 5 respuestas correctas (50 %) para desbloquear el nivel 2.", examPass:"¡Muy bien! Has aprobado y el nivel 2 está desbloqueado.", examFail:"No alcanzaste la puntuación necesaria. Debes repetir el nivel 1.", passLevel:"Hacer la prueba", locked:"Bloqueado hasta aprobar la prueba del nivel 1", retryExam:"Repetir la prueba",
-      level:"Nivel", terms:"términos", menu:"Menú", reset:"Reiniciar el progreso", resetConfirm:"¿Estás seguro? Se borrarán todos los términos aprendidos y el progreso volverá a cero.", resetDone:"Tu progreso se ha reiniciado.", review:"Repaso inteligente", reviewEmpty:"No hay términos pendientes de repaso. ¡Bien hecho!", reviewAgain:"Necesito repasar", reviewKnown:"Lo domino", reviewDue:"Términos para repasar", achievements:"Tus logros", badgeFirst:"Comienzo", badgeFirstDesc:"Aprende tu primer término", badgeTen:"Estudiante activo", badgeTenDesc:"Aprende 10 términos", badgeHalf:"A mitad de camino", badgeHalfDesc:"Aprende la mitad de los términos", badgeAll:"Experto Codelex", badgeAllDesc:"Completa todos los términos", badgeStreak:"Constante", badgeStreakDesc:"Mantén una racha de 7 días", badgeQuiz:"Excelente", badgeQuizDesc:"Consigue un 80 % en un cuestionario",
-    }
-  };
+function startQuiz() {
+  const pool = [...allTermsFlat()].sort(() => Math.random() - 0.5);
+  quizList = pool.slice(0, 10);
+  quizIdx = 0;
+  quizScore = 0;
+  quizDone = false;
+  view = "quiz";
+  drawerOpen = false;
+  render();
+}
 
-  const tx = k => (extra[appLang] && extra[appLang][k]) || extra.ar[k] || k;
-  let reviewData = {};
-  try { reviewData = JSON.parse(localStorage.getItem("codelex-review") || "{}"); } catch (_) {}
-  const saveReviewData = () => { try { localStorage.setItem("codelex-review", JSON.stringify(reviewData)); } catch (_) {} };
-  const localDay = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
-  const dayOffset = n => { const d=new Date(); d.setDate(d.getDate()+n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
-  const dueReviews = () => allTerms().filter(t => reviewData[t.id] && reviewData[t.id].due <= localDay());
-  let reviewCurrent = 0;
-  function reviewAnswer(known) {
-    const due = dueReviews();
-    const t = due[reviewCurrent];
-    if (!t) { view="review"; render(); return; }
-    const item = reviewData[t.id] || {box:0};
-    if (known) {
-      const intervals = [1,3,7,14,30];
-      item.box = Math.min((item.box||0)+1, intervals.length-1);
-      item.due = dayOffset(intervals[item.box]);
-    } else {
-      item.box = 0;
-      item.due = localDay();
-    }
-    reviewData[t.id] = item;
-    saveReviewData();
-    const remaining = dueReviews();
-    if (!remaining.length) { reviewCurrent=0; }
-    else reviewCurrent = Math.min(reviewCurrent, remaining.length-1);
-    render();
-  }
-  function achievementList() {
-    const n=learnedCount(), total=totalTerms(), streak=streakCount();
-    let best=0; try { best=Number(localStorage.getItem("codelex-best-quiz")||0); } catch (_) {}
-    return [
-      ["🏁",tx("badgeFirst"),tx("badgeFirstDesc"),n>=1],
-      ["📚",tx("badgeTen"),tx("badgeTenDesc"),n>=10],
-      ["🌟",tx("badgeHalf"),tx("badgeHalfDesc"),n>=Math.ceil(total/2)],
-      ["🏆",tx("badgeAll"),tx("badgeAllDesc"),n>=total],
-      ["🔥",tx("badgeStreak"),tx("badgeStreakDesc"),streak>=7],
-      ["🎯",tx("badgeQuiz"),tx("badgeQuizDesc"),best>=80]
-    ];
-  }
+function answerQuiz(chosenEn) {
+  if (quizDone) return;
+  if (chosenEn === quizList[quizIdx].en) quizScore++;
+  quizIdx++;
+  if (quizIdx >= quizList.length) quizDone = true;
+  render();
+}
 
-  let favorites = new Set();
-  let flashIndex = 0, flashRevealed = false, quizItems = [], quizIndex = 0, quizScore = 0, quizFinished = false;
-  let levelExamItems = [], levelExamIndex = 0, levelExamScore = 0, levelExamFinished = false, level2Unlocked = false;
-  try { level2Unlocked = localStorage.getItem("codelex-level2-unlocked") === "true"; } catch (_) {}
-  try { favorites = new Set(JSON.parse(localStorage.getItem("codelex-favorites") || "[]")); } catch (_) {}
-  const allTerms = () => T.flatMap((arr, li) => arr.map((term, ti) => ({...term, li, ti, id:key(li,ti)})));
-  const totalTerms = () => T.reduce((n, a) => n + a.length, 0);
-  const learnedCount = () => Object.keys(S.done || {}).filter(k => S.done[k]).length;
-  const saveFavorites = () => { try { localStorage.setItem("codelex-favorites", JSON.stringify([...favorites])); } catch (_) {} };
-  const todayKey = () => new Date().toISOString().slice(0,10);
-  function updateStreak() {
-    let data = {};
-    try { data = JSON.parse(localStorage.getItem("codelex-streak") || "{}"); } catch (_) {}
-    const today = todayKey();
-    if (data.last !== today) {
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
-      data.count = data.last === yesterday ? (data.count || 0) + 1 : 1;
-      data.last = today;
-      try { localStorage.setItem("codelex-streak", JSON.stringify(data)); } catch (_) {}
-    }
-    return data.count || 0;
-  }
-  const streakCount = () => {
-    try {
-      const d = JSON.parse(localStorage.getItem("codelex-streak") || "{}");
-      const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
-      return (d.last === todayKey() || d.last === yesterday) ? (d.count || 0) : 0;
-    } catch (_) { return 0; }
-  };
-  function progressBar() {
-    const n = learnedCount(), total = totalTerms(), pct = total ? Math.round(n/total*100) : 0;
-    return `<div class="bar" style="height:9px;margin:10px 0 5px"><i style="height:9px;width:${pct}%"></i></div><div class="c">${pct}%</div>`;
-  }
-  function featureButton(icon, label, action) {
-    return `<button class="row feature-row" onclick="${action}"><span class="n">${icon}</span><span class="t">${label}</span><span class="c">›</span></button>`;
-  }
-  drawerMarkup = function () {
-    const user = FB && FB.user;
-    const avatar = user && user.photoURL
-      ? `<img class="drawer-avatar" src="${esc(user.photoURL)}" referrerpolicy="no-referrer" alt="">`
-      : `<div class="drawer-avatar placeholder">👤</div>`;
-    const identity = user
-      ? `<div class="drawer-name">${esc(user.displayName || user.email || "")}</div><div class="drawer-email">${esc(user.email || "")}</div>`
-      : `<div class="drawer-name">${esc(tr("account"))}</div><button class="drawer-login" onclick="login();closeDrawer()">${esc(tr("login"))}</button>`;
-    const levelLinks = L.map((l,i) => { const locked = i>0 && !(i===1 && level2Unlocked); return `<button class="drawer-item level-link ${locked?"is-locked":""}" ${locked?`disabled title="${esc(tx("locked"))}"`:`onclick="openLv(${i});closeDrawer()"`}><span class="n">${i+1}</span><span>${esc(I18N[appLang].levelsNames[i])}</span><small>${locked?"🔒":`${cnt(i)}/${T[i].length}`}</small></button>`; }).join("");
-    return `<div id="codelexOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
-      <aside id="codelexDrawer" class="drawer">
-        <div class="drawer-head"><strong>Codelex</strong><button class="drawer-close" onclick="closeDrawer()" aria-label="${esc(tr("close"))}">×</button></div>
-        <div class="drawer-profile">${avatar}<div class="drawer-user">${identity}</div></div>
-        <button class="drawer-item" onclick="goHome();closeDrawer()">⌂ <span>${tx("home")}</span></button>
-        <button class="drawer-section drawer-level-toggle" type="button" onclick="toggleDrawerLevels(this)" aria-expanded="false" aria-controls="drawerLevelsList"><span>${tx("levels")}</span><span class="drawer-level-arrow" aria-hidden="true">⌄</span></button>
-        <div id="drawerLevelsList" class="drawer-level-list" hidden>${levelLinks}</div>
-        <div class="drawer-section">${tx("menu")}</div>
-        <button class="drawer-item" onclick="closeDrawer();showSearch()">⌕ <span>${tx("search")}</span></button>
-        <button class="drawer-item" onclick="closeDrawer();showFavorites()">★ <span>${tx("favorites")}</span></button>
-        <button class="drawer-item" onclick="closeDrawer();showFlashcards()">▤ <span>${tx("flashcards")}</span></button>
-        <button class="drawer-item" onclick="closeDrawer();showReview()">⟳ <span>${tx("review")}</span><small>${dueReviews().length}</small></button>
-        <button class="drawer-item" onclick="closeDrawer();startQuiz()">✓ <span>${tx("quiz")}</span></button>
-        <button class="drawer-item" onclick="closeDrawer();showStats()">▥ <span>${tx("stats")}</span></button>
-        <button class="drawer-item reset-progress-item" onclick="closeDrawer();resetProgress()">↺ <span>${tx("reset")}</span></button>
-        <div class="drawer-section">${tr("settings")}</div>
-        <button class="drawer-item" onclick="closeDrawer();showSettings()">⚙️ <span>${esc(tr("settings"))}</span></button>
-        <button class="drawer-item" onclick="closeDrawer();showAbout()">ⓘ <span>${esc(tr("about"))}</span></button>
-               ${user ? `<button class="drawer-logout" onclick="logout();closeDrawer()">${esc(tr("logout"))}</button>` : ""}
-      </aside>`;
-  };
-  window.toggleDrawerLevels = function(button){
-    const list = document.getElementById("drawerLevelsList");
-    if(!list) return;
-    const willOpen = list.hidden;
-    list.hidden = !willOpen;
-    button.setAttribute("aria-expanded", String(willOpen));
-    const arrow = button.querySelector(".drawer-level-arrow");
-    if(arrow) arrow.textContent = willOpen ? "⌃" : "⌄";
-  };
-  goHome = function(){ view="levels"; render(); };
-  window.beginLevelOneExam = function(){
-    levelExamItems = T[0].slice(0,10).map((term,index)=>({...term,id:key(0,index)}));
-    levelExamIndex=0; levelExamScore=0; levelExamFinished=false;
-    view="levelExam"; render();
-  }
-  window.answerLevelExam = function(answer){
-    if(levelExamFinished) return;
-    const current=levelExamItems[levelExamIndex];
-    if(answer===current.e) levelExamScore++;
-    levelExamIndex++;
-    if(levelExamIndex>=levelExamItems.length){
-      levelExamFinished=true;
-      if(levelExamScore>=5){
-        level2Unlocked=true;
-        try{localStorage.setItem("codelex-level2-unlocked","true");}catch(_){}
-        msg=tx("examPass");
-      } else {
-        for(let i=0;i<T[0].length;i++) delete S.done[key(0,i)];
-        save();
-        msg=tx("examFail");
-      }
-    }
-    render();
-  };
-  openLv = function(i){
-    if(i>0 && !(i===1 && level2Unlocked)){msg=tx("locked");view="levels";render();return;}
-    lv=i; ix=Math.min(cnt(i),T[i].length-1); if(ix<0)ix=0; view="lesson"; render();
-  };
-  learn = function(){
-    S.done[key(lv,ix)] = 1;
-    save();
-    if(ix<T[lv].length-1) ix++;
-    else if(lv===0 && !level2Unlocked){ msg=tx("allDone"); beginLevelOneExam(); return; }
-    else { msg=tx("allDone"); view="levels"; }
-    render();
-  };
-  const header = content => `<header class="app-header"><button class="menu-button" onclick="openDrawer()" aria-label="Menu">☰</button><strong>Codelex</strong></header>${drawerMarkup()}${content}`;
-  function dashboard() {
-    const n=learnedCount(), total=totalTerms(), pct=total?Math.round(n/total*100):0;
-    const last = Object.keys(S.done).filter(k=>S.done[k]).pop();
-    const continueBtn = last ? (()=>{const p=last.split("-").map(Number);return `<button class="btn" onclick="openLv(${p[0]});ix=${Math.min(p[1]+1,T[p[0]].length-1)};render()">${tx("continue")}</button>`})() : `<button class="btn" onclick="openLv(0)">${tx("continue")}</button>`;
-    return `<section class="dash-hero"><div class="sub">${tx("home")}</div><h1>Codelex</h1><p>${tr("learnTerms")}</p>${continueBtn}</section>
-      <div class="stats-grid">
-        <div class="stat-card"><strong>${n}</strong><span>${tx("learned")}</span></div>
-        <div class="stat-card"><strong>${total}</strong><span>${tx("total")}</span></div>
-        <div class="stat-card"><strong>${pct}%</strong><span>${tx("rate")}</span></div>
-        <div class="stat-card"><strong>🔥 ${streakCount()}</strong><span>${tx("streak")} (${tx("days")})</span></div>
+function resetAll() {
+  if (!confirm(t().resetConfirm)) return;
+  done = {};
+  favs.clear();
+  streak = 1;
+  persist();
+  toastMsg = t().resetDone;
+  view = "home";
+  drawerOpen = false;
+  render();
+}
+
+function setAppLang(newLang) {
+  lang = newLang;
+  persist();
+  render();
+}
+
+function renderDrawer() {
+  const u = t();
+  const lvlsHtml = LEVELS_DATA.map((lvl, i) => {
+    const c = lvl[1].filter((_, j) => done[`${i}-${j}`]).length;
+    return `<button class="drawer-item" onclick="openLesson(${i}, ${Math.min(c, lvl[1].length - 1)})">
+      <span class="num-circle" style="width:24px;height:24px;font-size:12px">${i + 1}</span>
+      <span>${esc(u.levelNames[i] || lvl[0])}</span>
+      <small>${c}/${lvl[1].length}</small>
+    </button>`;
+  }).join("");
+
+  return `
+    <div class="drawer-overlay ${drawerOpen ? "open" : ""}" onclick="drawerOpen=false;render()"></div>
+    <aside class="drawer ${drawerOpen ? "open" : ""}">
+      <div class="drawer-head">
+        <strong>Codelex</strong>
+        <button class="close-x" onclick="drawerOpen=false;render()">×</button>
       </div>
-      <section class="card"><div class="top"><strong>${tx("rate")}</strong><span>${n}/${total}</span></div>${progressBar()}</section>
-      <div id="st">${esc(msg)}</div>`;
-  }
-  function termCard(t, withActions=true) {
-    const def=(I18N[appLang].defs && I18N[appLang].defs[t.e]) || t.d;
-    return `<article class="card"><div class="term en">${esc(t.e)}</div><div style="font-size:19px;line-height:1.8">${esc(def)}</div>${t.c?`<pre>${esc(t.c)}</pre>`:""}
-      ${withActions?`<button class="sp" onclick="toggleFavorite('${t.id}')">${favorites.has(t.id)?"★":"☆"} ${favorites.has(t.id)?tx("removeFav"):tx("addFav")}</button>`:""}</article>`;
-  }
-  showSearch = function(){ view="search"; render(); };
-  showFavorites = function(){ view="favorites"; render(); };
-  showFlashcards = function(){ flashIndex=0;flashRevealed=false;view="flashcards";render(); };
-  showReview = function(){ reviewCurrent=0;view="review";render(); };
-  showStats = function(){ view="stats";render(); };
-  window.resetProgress = async function(){
-    if(!window.confirm(tx("resetConfirm"))) return;
-    S.done = {};
-    level2Unlocked = false;
-    try { localStorage.setItem("codelex", JSON.stringify(S)); } catch (_) {}
-    try { localStorage.removeItem("codelex-level2-unlocked"); } catch (_) {}
-    try { localStorage.removeItem("codelex-streak"); } catch (_) {}
-    msg = tx("resetDone");
-    view = "levels";
-    render();
-    await save();
-    render();
-  };
-  toggleFavorite = function(id){ if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavorites();render(); };
-  startQuiz = function(){
-    const pool=allTerms();
-    quizItems=pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
-    quizIndex=0;quizScore=0;quizFinished=false;view="quiz";render();
-  };
-  chooseQuiz = function(answer){
-    if(quizFinished)return;
-    const current=quizItems[quizIndex];
-    if(answer===current.e)quizScore++;
-    else {
-      const old=reviewData[current.id]||{box:0};
-      old.box=0;old.due=localDay();reviewData[current.id]=old;saveReviewData();
-    }
-    quizIndex++;
-    if(quizIndex>=quizItems.length){
-      quizFinished=true;
-      const score=Math.round(quizScore/quizItems.length*100);
-      try { const best=Number(localStorage.getItem("codelex-best-quiz")||0); if(score>best)localStorage.setItem("codelex-best-quiz",String(score)); } catch (_) {}
-    }
-    render();
-  };
-  render = function(){
-    document.documentElement.lang=appLang;document.documentElement.dir=I18N[appLang].dir;
-    let content="";
-    if(view==="settings"){
-      content=`<div class="top"><button onclick="goHome()">${tr("back")}</button></div><section class="card"><h2>${tr("settings")}</h2><p>${tr("chooseLanguage")}</p><div class="settings-langs"><button class="lang-choice ${appLang==="ar"?"selected":""}" onclick="setLanguage('ar')">🇸🇦 العربية</button><button class="lang-choice ${appLang==="fr"?"selected":""}" onclick="setLanguage('fr')">🇫🇷 Français</button><button class="lang-choice ${appLang==="es"?"selected":""}" onclick="setLanguage('es')">🇪🇸 Español</button></div></section>`;
-    } else if(view==="about"){
-      content=`<div class="top"><button onclick="goHome()">${tr("back")}</button></div><section class="card about-card"><div class="about-logo">Codelex</div><h2>${tr("about")}</h2><p>${tr("aboutText")}</p><div class="about-author"><small>${tr("author")}</small><strong>Mr Abbas</strong></div></section>`;
-    } else if(view==="levels"){
-      content=dashboard();
-    } else if(view==="levelExam"){
-      if(levelExamFinished){
-        const passed=levelExamScore>=5;
-        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("examTitle")}</strong></div><section class="card level-exam-result"><div class="term">${levelExamScore}/10</div><h2>${Math.round(levelExamScore/10*100)}%</h2><p>${passed?tx("examPass"):tx("examFail")}</p></section>${passed?`<button class="btn" onclick="openLv(1)">${esc(I18N[appLang].levelsNames[1])} ›</button>`:`<button class="btn" onclick="beginLevelOneExam()">${tx("retryExam")}</button><button class="btn ghost" onclick="openLv(0);ix=0;render()">${tx("back")}</button>`}`;
-      } else {
-        const q=levelExamItems[levelExamIndex];
-        const opts=[q,...levelExamItems.filter(x=>x.id!==q.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-        window.__codelexLevelExamOptions=opts.map(x=>x.e);
-        const def=(I18N[appLang].defs&&I18N[appLang].defs[q.e])||q.d;
-        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("question")} ${levelExamIndex+1}/10</span></div><section class="card"><h2>${tx("examTitle")}</h2><p>${tx("examIntro")}</p><p class="exam-definition">${esc(def)}</p></section>${opts.map((o,i)=>`<button class="row quiz-option" onclick="answerLevelExam(window.__codelexLevelExamOptions[${i}])"><span class="n">${String.fromCharCode(65+i)}</span><span class="t en">${esc(o.e)}</span></button>`).join("")}`;
-      }
-    } else if(view==="lesson"){
-      const t=T[lv][ix], done=S.done[key(lv,ix)], definition=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
-      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("level")} ${lv+1} · ${ix+1}/${T[lv].length}</span></div>
-        <div class="card"><div class="term en">${esc(t.e)}</div><button class="sp" onclick="say(1)">🔊 ${tr("listen")}</button><button class="sp" onclick="say(0.5)">🐢 ${tr("slow")}</button><div id="sm" class="c" style="margin-bottom:8px"></div><div style="font-size:20px;line-height:1.8">${esc(definition)}</div>${t.c?`<pre>${esc(t.c)}</pre>`:""}<button class="sp" onclick="toggleFavorite('${key(lv,ix)}')">${favorites.has(key(lv,ix))?"★":"☆"} ${favorites.has(key(lv,ix))?tx("removeFav"):tx("addFav")}</button></div>
-        <button class="btn" onclick="learn()">${done?"✓ ":""}${tr("learned")}</button>
-        ${ix>0?`<button class="btn ghost" onclick="ix--;render()">${tr("previous")}</button>`:""}<div id="st">${esc(msg)}</div>`;
-    } else if(view==="search"){
-      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("search")}</strong></div><input id="termSearch" class="search-input" placeholder="${tx("search")}" oninput="filterTerms(this.value)" autocomplete="off"><div id="searchResults"></div>`;
-    } else if(view==="favorites"){
-      const fav=allTerms().filter(t=>favorites.has(t.id));
-      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("favorites")} (${fav.length})</strong></div>${fav.length?fav.map(t=>termCard(t)).join(""):`<div class="card">${tx("noFav")}</div>`}`;
-    } else if(view==="flashcards"){
-      const pool=allTerms();const t=pool[flashIndex%pool.length];const def=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
-      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${flashIndex+1}/${pool.length}</span></div><section class="card flash-card"><div class="term en">${esc(t.e)}</div>${flashRevealed?`<p style="font-size:20px;line-height:1.8">${esc(def)}</p>${t.c?`<pre>${esc(t.c)}</pre>`:""}`:`<p class="c">${tx("reveal")}</p>`}</section><button class="btn" onclick="flashRevealed=!flashRevealed;render()">${flashRevealed?tx("next"):tx("reveal")}</button><button class="btn ghost" onclick="flashIndex=(flashIndex+1)%${pool.length};flashRevealed=false;render()">${tx("next")}</button>`;
-      if(flashRevealed) content=content.replace(`onclick="flashRevealed=!flashRevealed;render()"`,`onclick="flashIndex=(flashIndex+1)%${pool.length};flashRevealed=false;render()"`);
-    } else if(view==="quiz"){
-      if(quizFinished){
-        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button></div><section class="card"><h2>${tx("score")}</h2><div class="term">${quizScore}/${quizItems.length}</div><p>${Math.round(quizScore/quizItems.length*100)}% · ${tx("correct")}</p><button class="btn" onclick="startQuiz()">${tx("start")}</button></section>`;
-      } else {
-        const q=quizItems[quizIndex],def=(I18N[appLang].defs&&I18N[appLang].defs[q.e])||q.d;
-        const opts=[q,...allTerms().filter(x=>x.id!==q.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-        window.__codelexQuizOptions=opts.map(x=>x.e);
-        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("question")} ${quizIndex+1}/${quizItems.length}</span></div><section class="card"><h2>${tx("choose")}</h2><p style="font-size:19px;line-height:1.8">${esc(def)}</p></section>${opts.map((o,i)=>`<button class="row quiz-option" onclick="chooseQuiz(window.__codelexQuizOptions[${i}])"><span class="n">${String.fromCharCode(65+i)}</span><span class="t en">${esc(o.e)}</span></button>`).join("")}`;
-      }
-    } else if(view==="review"){
-      const due=dueReviews();
-      const t=due[reviewCurrent];
-      if(!t) {
-        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("review")}</strong></div><section class="card"><div class="term">✓</div><p>${tx("reviewEmpty")}</p></section>`;
-      } else {
-        const def=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
-        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("reviewDue")}: ${due.length}</span></div><section class="card"><div class="term en">${esc(t.e)}</div><p style="font-size:19px;line-height:1.8">${esc(def)}</p>${t.c?`<pre>${esc(t.c)}</pre>`:""}</section><button class="btn" onclick="reviewAnswer(true)">✓ ${tx("reviewKnown")}</button><button class="btn ghost" onclick="reviewAnswer(false)">↻ ${tx("reviewAgain")}</button>`;
-      }
-    } else if(view==="stats"){
-      const n=learnedCount(),total=totalTerms();
-      const badges=achievementList();
-      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("stats")}</strong></div><section class="card"><div class="term">${n}/${total}</div><p>${tx("learned")}</p>${progressBar()}<p>🔥 ${tx("streak")}: ${streakCount()} ${tx("days")}</p></section><section class="card"><h2>${tx("achievements")}</h2><div class="achievement-grid">${badges.map(b=>`<div class="achievement ${b[3]?"unlocked":""}"><strong>${b[0]}</strong><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join("")}</div></section>${L.map((l,i)=>`<section class="card"><strong>${esc(I18N[appLang].levelsNames[i])}</strong><div class="top"><span>${cnt(i)}/${T[i].length}</span><span>${Math.round(cnt(i)/T[i].length*100)}%</span></div><div class="bar"><i style="width:${cnt(i)/T[i].length*100}%"></i></div></section>`).join("")}`;
-    }
-    el(header(content));
-    if(view==="search") filterTerms("");
-  };
-  filterTerms = function(q){
-    const box=document.getElementById("searchResults");if(!box)return;
-    const query=(q||"").trim().toLowerCase();
-    const matches=allTerms().filter(t=>!query||t.e.toLowerCase().includes(query)||t.d.toLowerCase().includes(query));
-    box.innerHTML=matches.length?matches.slice(0,80).map(t=>`<button class="row" onclick="openLv(${t.li});ix=${t.ti};render()"><span class="t en">${esc(t.e)}</span><span class="c">${esc((I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d)}</span></button>`).join(""):`<div class="card">${tx("noResults")}</div>`;
-  };
-  updateStreak();
-  const style=document.createElement("style");
-  style.textContent=`
-    .dash-hero{background:linear-gradient(145deg,#102b59,#0f2147);border:1px solid var(--line);border-radius:20px;padding:20px;margin:8px 0 14px}
-    .dash-hero h1{display:block;width:100%;margin:0 auto 8px;text-align:center!important;font:700 29px Inter,sans-serif;color:var(--acc);direction:ltr}
-    .dash-hero p{color:var(--mu);margin:6px 0 12px}
-    .stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-    .achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .achievement{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;opacity:.48;background:#0a1a3a}
-    .achievement.unlocked{opacity:1;border-color:var(--acc);background:#102b59}
-    .achievement strong{font-size:25px}
-    .achievement b{font-size:14px;color:var(--tx)}
-    .achievement small{font-size:12px;line-height:1.5;color:var(--mu)}
-
-    .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:5px}
-    .stat-card strong{font:700 25px Inter,sans-serif;color:var(--acc);direction:ltr}
-    .stat-card span{font-size:13px;color:var(--mu)}
-    .challenge-card{border-color:#28728a}
-    .challenge-card p{margin-bottom:0;color:var(--mu)}
-    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .feature-row{margin:0;min-width:0;padding:9px}
-    .feature-row .t{font-size:15px}
-    .drawer{transform:translateX(-105%);width:min(330px,88vw)}
-    html[dir="rtl"] .drawer{transform:translateX(105%)}
-    .drawer-level-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:start;cursor:pointer;border:0;background:transparent;color:var(--mu);font:inherit}
-    .drawer-level-arrow{font-size:18px;line-height:1;color:var(--tx);margin-inline-start:auto}
-    .drawer-level-list[hidden]{display:none}
-    .drawer-level-list{padding:2px 0 6px}
-    .level-link{font-size:14px;padding:8px 6px}
-    .level-link .n{width:27px;height:27px;font-size:13px}
-    .level-link small{margin-inline-start:auto;color:var(--mu);font-size:11px}
-    .level-link.is-locked{opacity:.48;cursor:not-allowed}
-    .level-exam-result{text-align:center}
-    .exam-definition{font-size:21px;line-height:1.9;margin-top:20px}
-    .reset-progress-item{color:#ffb4a8;margin-top:8px;border-top:1px solid var(--line);border-radius:0;padding-top:15px}
-    .search-input{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:14px;font:inherit;margin:12px 0}
-    .quiz-option .t{font-size:16px}
-    .flash-card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-    .flash-card .term{text-align:center}
-    @media(min-width:520px){main{padding-bottom:40px}}
+      <button class="drawer-item" onclick="view='home';drawerOpen=false;render()">🏠 <span>${u.homeTitle}</span></button>
+      <button class="drawer-item" onclick="levelsExpanded=!levelsExpanded;render()">📚 <span>${u.levels}</span><small>${levelsExpanded ? "▴" : "▾"}</small></button>
+      ${levelsExpanded ? `<div class="lvl-collapse">${lvlsHtml}</div>` : ""}
+      <div class="drawer-sec">${u.levels} &amp; ${u.stats}</div>
+      <button class="drawer-item" onclick="view='search';drawerOpen=false;render()">🔍 <span>${u.search}</span></button>
+      <button class="drawer-item" onclick="view='favorites';drawerOpen=false;render()">⭐ <span>${u.favorites}</span><small>${favs.size}</small></button>
+      <button class="drawer-item" onclick="flashIdx=0;flashOpen=false;view='flashcards';drawerOpen=false;render()">🃏 <span>${u.flashcards}</span></button>
+      <button class="drawer-item" onclick="startQuiz()">✅ <span>${u.quiz}</span></button>
+      <button class="drawer-item" onclick="view='stats';drawerOpen=false;render()">📊 <span>${u.stats}</span></button>
+      <div class="drawer-sec">${u.settings}</div>
+      <button class="drawer-item" onclick="view='settings';drawerOpen=false;render()">⚙️ <span>${u.settings}</span></button>
+      <button class="drawer-item" onclick="view='about';drawerOpen=false;render()">ℹ️ <span>${u.about}</span></button>
+      <button class="drawer-item" style="color:var(--danger);margin-top:10px" onclick="resetAll()">↺ <span>${u.reset}</span></button>
+    </aside>
   `;
-  document.head.appendChild(style);
-  render();
-})();
+}
 
-</script>
+function renderHome() {
+  const u = t();
+  const learned = learnedCount();
+  const total = totalCount();
+  const pct = total ? Math.round((learned / total) * 100) : 0;
+  const rem = Math.max(0, total - learned);
+  const r = 84;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  const statusText = pct >= 100 ? u.msgDone : (pct >= 40 ? u.msgMid : u.msgStart);
+  const target = getNextTarget();
 
-<script>
-// Codelex preview refinements: keep the About and Settings navigation reliable.
-window.closeWelcome = closeWelcome;
-window.showAbout = function(){
-  if(typeof closeDrawer === "function") closeDrawer();
-  view = "about";
-  render();
-};
-window.showSettings = function(){
-  if(typeof closeDrawer === "function") closeDrawer();
-  view = "settings";
-  render();
-};
+  return `
+    <section class="hero-card">
+      <div class="hero-top">
+        <button class="streak-pill" onclick="view='stats';render()" title="${u.stats}">
+          <span>🔥</span>
+          <span>${streak} ${u.day}</span>
+        </button>
+        <div class="hero-titles">
+          <h1>${u.homeTitle}</h1>
+          <p>${u.homeSub}</p>
+        </div>
+      </div>
+
+      <div class="ring-wrap">
+        <svg viewBox="0 0 200 200">
+          <circle class="ring-track" cx="100" cy="100" r="${r}"></circle>
+          <circle class="ring-fill" cx="100" cy="100" r="${r}"
+            stroke-dasharray="${circ.toFixed(2)}"
+            stroke-dashoffset="${offset.toFixed(2)}"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-pct">${pct}%</div>
+          <div class="ring-count">${learned} / ${total}</div>
+          <div class="ring-rem">${u.remainingHint(rem)}</div>
+        </div>
+      </div>
+
+      <div class="status-wrap">
+        <div class="status-banner">
+          <span>•</span>
+          <span>${statusText}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-row">
+      <div class="mini-stat">
+        <strong>${total}</strong>
+        <span>${u.totalTerms}</span>
+      </div>
+      <div class="mini-stat">
+        <strong>${learned}</strong>
+        <span>${u.learnedTerms}</span>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="cta-btn" onclick="openLesson(${target.li}, ${target.ti})">
+        <span>${u.continueBtn}</span>
+        <span>${lang === "ar" ? "←" : "→"}</span>
+      </button>
+      <div class="next-hint">
+        ${u.nextTermPrefix} <code>${esc(target.en)}</code> (${u.levelNames[target.li] || LEVELS_DATA[target.li][0]})
+      </div>
+    </div>
+
+    ${toastMsg ? `<div class="toast">${esc(toastMsg)}</div>` : ""}
+
+    <div class="banner-slot">${u.bannerPlaceholder}</div>
+  `;
+}
+
+function renderBody() {
+  const u = t();
+  if (view === "home") return renderHome();
+
+  if (view === "lesson") {
+    const item = LEVELS_DATA[lv][1][ix];
+    const k = `${lv}-${ix}`;
+    const isFav = favs.has(k);
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';toastMsg='';render()">${u.back}</button>
+        <span>${u.levelNames[lv] || LEVELS_DATA[lv][0]} · ${ix + 1}/${LEVELS_DATA[lv][1].length}</span>
+      </div>
+      <article class="card">
+        <div class="term-title en">${esc(item[0])}</div>
+        <button class="sp-btn" onclick="speak('${esc(item[0])}', 1)">🔊 ${u.listen}</button>
+        <button class="sp-btn" onclick="speak('${esc(item[0])}', 0.55)">🐢 ${u.slow}</button>
+        <button class="sp-btn" onclick="if(favs.has('${k}'))favs.delete('${k}');else favs.add('${k}');persist();render()">${isFav ? "★" : "☆"} ${u.favorites}</button>
+        <div style="font-size:18px;line-height:1.8">${esc(item[1])}</div>
+        ${item[2] ? `<pre>${esc(item[2])}</pre>` : ""}
+      </article>
+      <button class="btn" onclick="markLearnedAndNext()">${done[k] ? "✓ " : ""}${u.learnedMark}</button>
+      ${ix > 0 ? `<button class="btn ghost" onclick="ix--;render()">${u.prev}</button>` : ""}
+      ${toastMsg ? `<div class="toast">${esc(toastMsg)}</div>` : ""}
+    `;
+  }
+
+  if (view === "search") {
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+        <strong>${u.search}</strong>
+      </div>
+      <input class="search-box" id="srchInp" placeholder="${u.search}..." oninput="paintSearch(this.value)">
+      <div id="srchList"></div>
+    `;
+  }
+
+  if (view === "favorites") {
+    const list = allTermsFlat().filter(x => favs.has(x.key));
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+        <strong>${u.favorites} (${list.length})</strong>
+      </div>
+      ${list.length ? list.map(x => `<button class="row-item" onclick="openLesson(${x.li}, ${x.ti})"><span class="num-circle">★</span><span style="flex:1"><strong class="en" style="display:block;color:var(--acc)">${esc(x.en)}</strong><span style="font-size:13px;color:var(--mu)">${esc(x.ar)}</span></span></button>`).join("") : `<div class="card">${u.favorites}: 0</div>`}
+    `;
+  }
+
+  if (view === "flashcards") {
+    const flat = allTermsFlat();
+    const cur = flat[flashIdx % flat.length];
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+        <span>${(flashIdx % flat.length) + 1} / ${flat.length}</span>
+      </div>
+      <div class="card" style="text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center">
+        <div class="term-title en" style="text-align:center">${esc(cur.en)}</div>
+        ${flashOpen ? `<p style="font-size:17px;line-height:1.7;margin:8px 0">${esc(cur.ar)}</p>${cur.code ? `<pre>${esc(cur.code)}</pre>` : ""}` : `<span style="color:var(--mu)">••••••</span>`}
+      </div>
+      <button class="btn" onclick="flashOpen=!flashOpen;render()">${flashOpen ? "🙈" : "👁️"} ${cur.en}</button>
+      <button class="btn ghost" onclick="flashIdx=(flashIdx+1)%${flat.length};flashOpen=false;render()">${u.continueBtn}</button>
+    `;
+  }
+
+  if (view === "quiz") {
+    if (quizDone) {
+      return `
+        <div class="top-nav"><button class="link-btn" onclick="view='home';render()">${u.back}</button></div>
+        <div class="card" style="text-align:center">
+          <div class="term-title" style="text-align:center">${quizScore} / ${quizList.length}</div>
+          <p style="color:var(--mu)">${Math.round((quizScore / quizList.length) * 100)}%</p>
+          <button class="btn" onclick="startQuiz()">${u.quiz}</button>
+        </div>
+      `;
+    }
+    const q = quizList[quizIdx];
+    const opts = [q, ...allTermsFlat().filter(x => x.key !== q.key).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+    window.__qOpts = opts.map(o => o.en);
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+        <span>${quizIdx + 1} / ${quizList.length}</span>
+      </div>
+      <div class="card"><p style="margin:0;font-size:17px;line-height:1.8">${esc(q.ar)}</p></div>
+      ${opts.map((o, i) => `<button class="row-item" onclick="answerQuiz(window.__qOpts[${i}])"><span class="num-circle">${String.fromCharCode(65 + i)}</span><span class="en" style="font-weight:700">${esc(o.en)}</span></button>`).join("")}
+    `;
+  }
+
+  if (view === "stats") {
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+        <strong>${u.stats}</strong>
+      </div>
+      <div class="card">
+        <div>🔥 ${u.streakInfo(streak)}</div>
+        <div style="margin-top:8px;color:var(--mu)">${u.learnedTerms}: ${learnedCount()} / ${totalCount()}</div>
+      </div>
+      ${LEVELS_DATA.map((lvl, i) => {
+        const c = lvl[1].filter((_, j) => done[`${i}-${j}`]).length;
+        const p = Math.round((c / lvl[1].length) * 100);
+        return `<div class="card" style="padding:13px 16px">
+          <div class="top-nav" style="margin-bottom:4px"><strong>${i + 1}. ${esc(u.levelNames[i] || lvl[0])}</strong><span>${c}/${lvl[1].length}</span></div>
+          <div class="bar"><i style="width:${p}%"></i></div>
+        </div>`;
+      }).join("")}
+    `;
+  }
+
+  if (view === "settings") {
+    return `
+      <div class="top-nav">
+        <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+        <strong>${u.settings}</strong>
+      </div>
+      <div class="card">
+        <p style="margin-top:0;color:var(--mu)">${u.chooseLang}</p>
+        <button class="lang-opt ${lang === "ar" ? "active" : ""}" onclick="setAppLang('ar')">🇸🇦 العربية</button>
+        <button class="lang-opt ${lang === "fr" ? "active" : ""}" onclick="setAppLang('fr')">🇫🇷 Français</button>
+        <button class="lang-opt ${lang === "es" ? "active" : ""}" onclick="setAppLang('es')">🇪🇸 Español</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="top-nav">
+      <button class="link-btn" onclick="view='home';render()">${u.back}</button>
+      <strong>${u.about}</strong>
+    </div>
+    <div class="card">
+      <div class="term-title en" style="color:var(--acc);font-size:24px">Codelex</div>
+      <p style="line-height:1.8">${u.aboutText}</p>
+      <div style="margin-top:14px;color:var(--mu);font-size:13px">${u.author}: <strong style="color:var(--tx)">Mr Abbas</strong></div>
+    </div>
+  `;
+}
+
+function paintSearch(query) {
+  const box = document.getElementById("srchList");
+  if (!box) return;
+  const q = (query || "").trim().toLowerCase();
+  const matches = allTermsFlat().filter(x => !q || x.en.toLowerCase().includes(q) || x.ar.toLowerCase().includes(q));
+  box.innerHTML = matches.slice(0, 40).map(x => `
+    <button class="row-item" onclick="openLesson(${x.li}, ${x.ti})">
+      <span class="num-circle">${x.li + 1}</span>
+      <span style="flex:1">
+        <strong class="en" style="display:block;color:var(--acc)">${esc(x.en)}</strong>
+        <span style="font-size:13px;color:var(--mu)">${esc(x.ar)}</span>
+      </span>
+    </button>
+  `).join("");
+}
+
+function render() {
+  const u = t();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = u.dir;
+
+  document.getElementById("app").innerHTML = `
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" onclick="drawerOpen=true;render()" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="alert('${esc(u.notifications + ": " + u.notifBody)}')" aria-label="Notifications">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="view='search';render()" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand-pill" onclick="view='home';render()" style="cursor:pointer">
+        <span class="brand-name">Codelex</span>
+        <span class="brand-badge">&lt;/&gt;</span>
+      </div>
+    </header>
+    ${renderDrawer()}
+    ${renderBody()}
+  `;
+
+  if (view === "search") {
+    const inp = document.getElementById("srchInp");
+    if (inp) paintSearch(inp.value);
+  }
+}
+
+render();
 </script>
-</body></html>
+</body>
+</html>

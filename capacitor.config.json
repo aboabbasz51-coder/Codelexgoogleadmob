@@ -1,4 +1,3 @@
-
 {
   "appId": "com.abbas.codelex",
   "appName": "Codelex",
@@ -6,5 +5,11 @@
   "server": {
     "url": "https://aboabbasz51-coder.github.io/Codelexgoogleadmob/",
     "cleartext": false
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
   }
 }

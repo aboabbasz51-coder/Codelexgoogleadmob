@@ -16,6 +16,7 @@ h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mu);font-size:15px;margin-bott
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}
 .en{font-family:Inter,system-ui,sans-serif;direction:ltr;text-align:left}
 .term{font-size:32px;color:var(--acc);margin:0 0 10px}
+.term.en{color:#facc15}
 pre{direction:ltr;text-align:left;background:#0a1a3a;border-radius:10px;padding:12px;font-size:14px;overflow-x:auto;margin:12px 0 0;color:var(--tx)}
 .btn{background:var(--acc);color:var(--bg);border:0;border-radius:12px;padding:0 18px;height:48px;font:700 17px "Noto Naskh Arabic",serif;cursor:pointer;width:100%;margin-top:6px}
 .ghost{background:none;border:1px solid var(--line);color:var(--tx)}
@@ -358,7 +359,7 @@ if ("serviceWorker" in navigator) {
       reveal:"اكشف المعنى", next:"التالي", start:"ابدأ الاختبار", question:"السؤال",
       finish:"إنهاء الاختبار", score:"نتيجتك", correct:"إجابة صحيحة", streak:"سلسلة التعلّم",
       days:"أيام", today:"اليوم", back:"رجوع", noResults:"لا توجد نتائج مطابقة.",
-      choose:"اختر الإجابة الصحيحة", allDone:"أكملت هذا المستوى! أحسنت.",
+      choose:"اختر الإجابة الصحيحة", allDone:"أكملت هذا المستوى! أحسنت.", examTitle:"اختبار اجتياز المستوى الأول", examIntro:"أجب عن 10 أسئلة. تحتاج إلى 5 إجابات صحيحة على الأقل (50%) للانتقال إلى المستوى الثاني.", examPass:"أحسنت! اجتزت الاختبار، تم فتح المستوى الثاني.", examFail:"لم تحقق درجة النجاح. ستعيد المستوى الأول من البداية.", passLevel:"اجتز الاختبار", locked:"مغلق حتى اجتياز اختبار المستوى الأول", retryExam:"إعادة الاختبار",
       level:"المستوى", terms:"مصطلح", menu:"القائمة", reset:"إعادة ضبط التقدم", resetConfirm:"هل أنت متأكد؟ سيتم حذف كل المصطلحات التي تعلمتها وإعادة التقدم إلى الصفر.", resetDone:"تمت إعادة ضبط تقدمك. يمكنك البدء من جديد.", review:"المراجعة الذكية", reviewEmpty:"لا توجد مصطلحات مستحقة للمراجعة الآن. أحسنت!", reviewAgain:"أحتاج إلى مراجعة", reviewKnown:"أتقنت المصطلح", reviewDue:"مصطلحات للمراجعة", achievements:"إنجازاتك", badgeFirst:"البداية", badgeFirstDesc:"تعلّم أول مصطلح", badgeTen:"متعلّم نشيط", badgeTenDesc:"تعلّم 10 مصطلحات", badgeHalf:"نصف الطريق", badgeHalfDesc:"تعلّم نصف المصطلحات", badgeAll:"خبير Codelex", badgeAllDesc:"أكمل جميع المصطلحات", badgeStreak:"مواظب", badgeStreakDesc:"حافظ على سلسلة 7 أيام", badgeQuiz:"متفوّق", badgeQuizDesc:"احصل على 80% في اختبار",
     },
     fr: {
@@ -370,7 +371,7 @@ if ("serviceWorker" in navigator) {
       reveal:"Afficher la définition", next:"Suivant", start:"Commencer le quiz", question:"Question",
       finish:"Terminer le quiz", score:"Votre résultat", correct:"Bonne réponse", streak:"Série d'apprentissage",
       days:"jours", today:"Aujourd'hui", back:"Retour", noResults:"Aucun résultat.",
-      choose:"Choisissez la bonne réponse", allDone:"Niveau terminé ! Bravo.",
+      choose:"Choisissez la bonne réponse", allDone:"Niveau terminé ! Bravo.", examTitle:"Test de validation du niveau 1", examIntro:"Répondez à 10 questions. Il faut au moins 5 bonnes réponses (50 %) pour débloquer le niveau 2.", examPass:"Bravo ! Test réussi, le niveau 2 est débloqué.", examFail:"Score insuffisant. Vous devez recommencer le niveau 1.", passLevel:"Passer le test", locked:"Verrouillé jusqu’à la réussite du test du niveau 1", retryExam:"Recommencer le test",
       level:"Niveau", terms:"termes", menu:"Menu", reset:"Réinitialiser la progression", resetConfirm:"Êtes-vous sûr ? Tous les termes appris seront supprimés et la progression remise à zéro.", resetDone:"Votre progression a été réinitialisée.", review:"Révision intelligente", reviewEmpty:"Aucun terme à réviser pour le moment. Bravo !", reviewAgain:"À revoir", reviewKnown:"Je maîtrise", reviewDue:"Termes à réviser", achievements:"Vos réussites", badgeFirst:"Départ", badgeFirstDesc:"Apprenez votre premier terme", badgeTen:"Apprenant actif", badgeTenDesc:"Apprenez 10 termes", badgeHalf:"Mi-parcours", badgeHalfDesc:"Apprenez la moitié des termes", badgeAll:"Expert Codelex", badgeAllDesc:"Terminez tous les termes", badgeStreak:"Régulier", badgeStreakDesc:"Atteignez une série de 7 jours", badgeQuiz:"Excellent", badgeQuizDesc:"Obtenez 80 % à un quiz",
     },
     es: {
@@ -382,7 +383,7 @@ if ("serviceWorker" in navigator) {
       reveal:"Mostrar definición", next:"Siguiente", start:"Comenzar cuestionario", question:"Pregunta",
       finish:"Finalizar cuestionario", score:"Tu resultado", correct:"Respuesta correcta", streak:"Racha de aprendizaje",
       days:"días", today:"Hoy", back:"Volver", noResults:"No hay resultados.",
-      choose:"Elige la respuesta correcta", allDone:"¡Nivel completado! Muy bien.",
+      choose:"Elige la respuesta correcta", allDone:"¡Nivel completado! Muy bien.", examTitle:"Prueba para aprobar el nivel 1", examIntro:"Responde 10 preguntas. Necesitas al menos 5 respuestas correctas (50 %) para desbloquear el nivel 2.", examPass:"¡Muy bien! Has aprobado y el nivel 2 está desbloqueado.", examFail:"No alcanzaste la puntuación necesaria. Debes repetir el nivel 1.", passLevel:"Hacer la prueba", locked:"Bloqueado hasta aprobar la prueba del nivel 1", retryExam:"Repetir la prueba",
       level:"Nivel", terms:"términos", menu:"Menú", reset:"Reiniciar el progreso", resetConfirm:"¿Estás seguro? Se borrarán todos los términos aprendidos y el progreso volverá a cero.", resetDone:"Tu progreso se ha reiniciado.", review:"Repaso inteligente", reviewEmpty:"No hay términos pendientes de repaso. ¡Bien hecho!", reviewAgain:"Necesito repasar", reviewKnown:"Lo domino", reviewDue:"Términos para repasar", achievements:"Tus logros", badgeFirst:"Comienzo", badgeFirstDesc:"Aprende tu primer término", badgeTen:"Estudiante activo", badgeTenDesc:"Aprende 10 términos", badgeHalf:"A mitad de camino", badgeHalfDesc:"Aprende la mitad de los términos", badgeAll:"Experto Codelex", badgeAllDesc:"Completa todos los términos", badgeStreak:"Constante", badgeStreakDesc:"Mantén una racha de 7 días", badgeQuiz:"Excelente", badgeQuizDesc:"Consigue un 80 % en un cuestionario",
     }
   };
@@ -430,6 +431,8 @@ if ("serviceWorker" in navigator) {
 
   let favorites = new Set();
   let flashIndex = 0, flashRevealed = false, quizItems = [], quizIndex = 0, quizScore = 0, quizFinished = false;
+  let levelExamItems = [], levelExamIndex = 0, levelExamScore = 0, levelExamFinished = false, level2Unlocked = false;
+  try { level2Unlocked = localStorage.getItem("codelex-level2-unlocked") === "true"; } catch (_) {}
   try { favorites = new Set(JSON.parse(localStorage.getItem("codelex-favorites") || "[]")); } catch (_) {}
   const allTerms = () => T.flatMap((arr, li) => arr.map((term, ti) => ({...term, li, ti, id:key(li,ti)})));
   const totalTerms = () => T.reduce((n, a) => n + a.length, 0);
@@ -470,7 +473,7 @@ if ("serviceWorker" in navigator) {
     const identity = user
       ? `<div class="drawer-name">${esc(user.displayName || user.email || "")}</div><div class="drawer-email">${esc(user.email || "")}</div>`
       : `<div class="drawer-name">${esc(tr("account"))}</div><button class="drawer-login" onclick="login();closeDrawer()">${esc(tr("login"))}</button>`;
-    const levelLinks = L.map((l,i) => `<button class="drawer-item level-link" onclick="openLv(${i});closeDrawer()"><span class="n">${i+1}</span><span>${esc(I18N[appLang].levelsNames[i])}</span><small>${cnt(i)}/${T[i].length}</small></button>`).join("");
+    const levelLinks = L.map((l,i) => { const locked = i>0 && !(i===1 && level2Unlocked); return `<button class="drawer-item level-link ${locked?"is-locked":""}" ${locked?`disabled title="${esc(tx("locked"))}"`:`onclick="openLv(${i});closeDrawer()"`}><span class="n">${i+1}</span><span>${esc(I18N[appLang].levelsNames[i])}</span><small>${locked?"🔒":`${cnt(i)}/${T[i].length}`}</small></button>`; }).join("");
     return `<div id="codelexOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
       <aside id="codelexDrawer" class="drawer">
         <div class="drawer-head"><strong>Codelex</strong><button class="drawer-close" onclick="closeDrawer()" aria-label="${esc(tr("close"))}">×</button></div>
@@ -502,15 +505,40 @@ if ("serviceWorker" in navigator) {
     if(arrow) arrow.textContent = willOpen ? "⌃" : "⌄";
   };
   goHome = function(){ view="levels"; render(); };
-  openLv = function(i){ lv=i; ix=Math.min(cnt(i),T[i].length-1); if(ix<0)ix=0; view="lesson"; render(); };
+  window.beginLevelOneExam = function(){
+    levelExamItems = T[0].slice(0,10).map((term,index)=>({...term,id:key(0,index)}));
+    levelExamIndex=0; levelExamScore=0; levelExamFinished=false;
+    view="levelExam"; render();
+  }
+  window.answerLevelExam = function(answer){
+    if(levelExamFinished) return;
+    const current=levelExamItems[levelExamIndex];
+    if(answer===current.e) levelExamScore++;
+    levelExamIndex++;
+    if(levelExamIndex>=levelExamItems.length){
+      levelExamFinished=true;
+      if(levelExamScore>=5){
+        level2Unlocked=true;
+        try{localStorage.setItem("codelex-level2-unlocked","true");}catch(_){}
+        msg=tx("examPass");
+      } else {
+        for(let i=0;i<T[0].length;i++) delete S.done[key(0,i)];
+        save();
+        msg=tx("examFail");
+      }
+    }
+    render();
+  };
+  openLv = function(i){
+    if(i>0 && !(i===1 && level2Unlocked)){msg=tx("locked");view="levels";render();return;}
+    lv=i; ix=Math.min(cnt(i),T[i].length-1); if(ix<0)ix=0; view="lesson"; render();
+  };
   learn = function(){
     S.done[key(lv,ix)] = 1;
     save();
     if(ix<T[lv].length-1) ix++;
-    else {
-      msg=tx("allDone");
-      view="levels";
-    }
+    else if(lv===0 && !level2Unlocked){ msg=tx("allDone"); beginLevelOneExam(); return; }
+    else { msg=tx("allDone"); view="levels"; }
     render();
   };
   const header = content => `<header class="app-header"><button class="menu-button" onclick="openDrawer()" aria-label="Menu">☰</button><strong>Codelex</strong></header>${drawerMarkup()}${content}`;
@@ -541,7 +569,9 @@ if ("serviceWorker" in navigator) {
   window.resetProgress = async function(){
     if(!window.confirm(tx("resetConfirm"))) return;
     S.done = {};
+    level2Unlocked = false;
     try { localStorage.setItem("codelex", JSON.stringify(S)); } catch (_) {}
+    try { localStorage.removeItem("codelex-level2-unlocked"); } catch (_) {}
     try { localStorage.removeItem("codelex-streak"); } catch (_) {}
     msg = tx("resetDone");
     view = "levels";
@@ -580,6 +610,17 @@ if ("serviceWorker" in navigator) {
       content=`<div class="top"><button onclick="goHome()">${tr("back")}</button></div><section class="card about-card"><div class="about-logo">Codelex</div><h2>${tr("about")}</h2><p>${tr("aboutText")}</p><div class="about-author"><small>${tr("author")}</small><strong>Mr Abbas</strong></div></section>`;
     } else if(view==="levels"){
       content=dashboard();
+    } else if(view==="levelExam"){
+      if(levelExamFinished){
+        const passed=levelExamScore>=5;
+        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("examTitle")}</strong></div><section class="card level-exam-result"><div class="term">${levelExamScore}/10</div><h2>${Math.round(levelExamScore/10*100)}%</h2><p>${passed?tx("examPass"):tx("examFail")}</p></section>${passed?`<button class="btn" onclick="openLv(1)">${esc(I18N[appLang].levelsNames[1])} ›</button>`:`<button class="btn" onclick="beginLevelOneExam()">${tx("retryExam")}</button><button class="btn ghost" onclick="openLv(0);ix=0;render()">${tx("back")}</button>`}`;
+      } else {
+        const q=levelExamItems[levelExamIndex];
+        const opts=[q,...levelExamItems.filter(x=>x.id!==q.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+        window.__codelexLevelExamOptions=opts.map(x=>x.e);
+        const def=(I18N[appLang].defs&&I18N[appLang].defs[q.e])||q.d;
+        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("question")} ${levelExamIndex+1}/10</span></div><section class="card"><h2>${tx("examTitle")}</h2><p>${tx("examIntro")}</p><p class="exam-definition">${esc(def)}</p></section>${opts.map((o,i)=>`<button class="row quiz-option" onclick="answerLevelExam(window.__codelexLevelExamOptions[${i}])"><span class="n">${String.fromCharCode(65+i)}</span><span class="t en">${esc(o.e)}</span></button>`).join("")}`;
+      }
     } else if(view==="lesson"){
       const t=T[lv][ix], done=S.done[key(lv,ix)], definition=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
       content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("level")} ${lv+1} · ${ix+1}/${T[lv].length}</span></div>
@@ -631,7 +672,7 @@ if ("serviceWorker" in navigator) {
   const style=document.createElement("style");
   style.textContent=`
     .dash-hero{background:linear-gradient(145deg,#102b59,#0f2147);border:1px solid var(--line);border-radius:20px;padding:20px;margin:8px 0 14px}
-    .dash-hero h1{font:700 29px Inter,sans-serif;color:var(--acc);direction:ltr;text-align:center}
+    .dash-hero h1{display:block;width:100%;margin:0 auto 8px;text-align:center!important;font:700 29px Inter,sans-serif;color:var(--acc);direction:ltr}
     .dash-hero p{color:var(--mu);margin:6px 0 12px}
     .stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
     .achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -658,6 +699,9 @@ if ("serviceWorker" in navigator) {
     .level-link{font-size:14px;padding:8px 6px}
     .level-link .n{width:27px;height:27px;font-size:13px}
     .level-link small{margin-inline-start:auto;color:var(--mu);font-size:11px}
+    .level-link.is-locked{opacity:.48;cursor:not-allowed}
+    .level-exam-result{text-align:center}
+    .exam-definition{font-size:21px;line-height:1.9;margin-top:20px}
     .reset-progress-item{color:#ffb4a8;margin-top:8px;border-top:1px solid var(--line);border-radius:0;padding-top:15px}
     .search-input{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:14px;font:inherit;margin:12px 0}
     .quiz-option .t{font-size:16px}

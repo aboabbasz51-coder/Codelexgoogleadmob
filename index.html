@@ -24,11 +24,9 @@ pre{direction:ltr;text-align:left;background:#0a1a3a;border-radius:10px;padding:
 .sp{display:inline-flex;align-items:center;gap:6px;background:#12356f;color:var(--acc);border:0;border-radius:20px;height:40px;padding:0 16px;margin:0 0 12px 8px;font:700 15px "Noto Naskh Arabic",serif;cursor:pointer}
 #st{font-size:12px;color:var(--mu);margin-top:14px;text-align:center}
 #welcome{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;color:var(--tx);font-family:"Noto Naskh Arabic","Amiri",serif;transition:opacity .4s}
-#welcome.hide{opacity:0}
 #welcome .logo{font:700 34px Inter,sans-serif;color:var(--acc);margin-bottom:18px;direction:ltr}
-#welcomeText{font-size:24px;line-height:1.9;max-width:420px;margin:0}
-.wbar{margin-top:28px;width:220px;height:14px;border:2px solid var(--acc);border-radius:8px;overflow:hidden}
-.wfill{height:100%;width:0;background:var(--acc);transition:width 4s linear}
+#welcomeText{font-family:"Noto Naskh Arabic",serif;font-size:25px;font-weight:700;line-height:2;max-width:420px;margin:0 0 28px}
+#welcomeStart{max-width:260px;font-family:"Noto Naskh Arabic",serif;font-size:20px}
 </style>
 
 <style>
@@ -64,7 +62,7 @@ html[dir="ltr"] .card{direction:ltr}
 <link rel="manifest" href="./manifest.json">
 </head>
 <body><main id="app"></main>
-<div id="welcome" dir="rtl"><div class="logo">Codelex</div><p id="welcomeText"></p><div class="wbar"><div class="wfill" id="wfill"></div></div></div><script>
+<div id="welcome" dir="rtl"><div class="logo">Codelex</div><p id="welcomeText"></p><button id="welcomeStart" class="btn" type="button" onclick="closeWelcome()">ابدأ</button></div><script>
 const L=[["أساسيات البرمجة","algorithm|خوارزمية: خطوات مرتبة لحل مشكلة معينة.|1. اغلِ الماء\n2. أضف الشاي\n3. انتظر دقيقتين;code|كود: التعليمات التي يكتبها المبرمج ليفهمها الحاسوب.|print(\"Hello\")>;bug|خطأ برمجي: عيب يجعل البرنامج يعمل بشكل غير صحيح.|total = 5 + \"5\"  // bug;debug|تصحيح الأخطاء: البحث عن الأخطاء البرمجية وإصلاحها.|console.log(total)  // debug;compile|ترجمة: تحويل الكود إلى لغة يفهمها الجهاز.|gcc main.c -o app"],
 ["المتغيرات وأنواع البيانات","variable|متغير: مكان في الذاكرة يحمل اسمًا ويخزّن قيمة.|let age = 25;string|نص: سلسلة من الحروف.|let name = \"Abbas\";integer|عدد صحيح: رقم بلا كسور.|let count = 10;boolean|منطقي: قيمته صح أو خطأ فقط.|let isOpen = true;constant|ثابت: قيمة لا تتغير بعد تحديدها.|const PI = 3.14"],
 ["الشروط والتكرار","condition|شرط: اختبار يحدد أي مسار يُنفَّذ.|if (age > 18) {...};else|وإلا: ما يُنفَّذ إذا لم يتحقق الشرط.|if (a) {...} else {...};loop|حلقة تكرار: تكرار مجموعة أوامر عدة مرات.|for (i=0; i<3; i++) {...};while|طالما: تكرار الأوامر ما دام الشرط صحيحًا.|while (x < 5) { x++ };break|إيقاف: الخروج من الحلقة فورًا.|if (done) break;"],
@@ -104,7 +102,6 @@ function say(r){
   u.onstart=()=>note("");
   u.onerror=e=>note(tr("speechError"));
   speechSynthesis.speak(u);
-  setTimeout(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending)note(tr("noSound"))},1500);
  };
  speechSynthesis.cancel();
  if(speechSynthesis.getVoices().length===0){speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()};setTimeout(()=>{if(speechSynthesis.onvoiceschanged){speechSynthesis.onvoiceschanged=null;go()}},400)}else setTimeout(go,60);
@@ -159,7 +156,6 @@ const I18N = {
   loginError:"تعذّر الدخول: ", readError:"تعذّر قراءة بياناتك: ",
   speechUnsupported:"هذا المتصفح لا يدعم النطق. افتح الرابط في Chrome أو Safari.",
   speechError:"تعذّر تشغيل الصوت. جرّب فتح الرابط في Chrome أو Safari.",
-  noSound:"لم يصدر صوت. تأكد من رفع صوت الجهاز وإلغاء الوضع الصامت، أو افتح الرابط في Chrome أو Safari.",
   author:"تأليف وتطوير", aboutText:"Codelex تطبيق تعليمي يساعدك على تعلّم مصطلحات البرمجة باللغة الإنجليزية وفهم معانيها واستخداماتها من خلال الشروحات والأمثلة البرمجية. يضم عشرة مستويات ومئة مصطلح، مع إمكانية متابعة التقدم والاستماع إلى النطق الإنجليزي.",
   close:"إغلاق", account:"الحساب", chooseLanguage:"اختر لغة التطبيق",
   tips:["👋 أهلًا بك في Codelex! كل مصطلح تتعلمه اليوم خطوة نحو الاحتراف 💻","🚀 كل خطأ برمجي تواجهه هو درس يقرّبك من الاحتراف.","🌱 لا تحتاج أن تعرف كل شيء اليوم، يكفي أن تتعلم مصطلحًا جديدًا.","🔥 الاستمرار أهم من السرعة. 10 دقائق يوميًا تصنع مبرمجًا.","🧠 من فهم المصطلحات فهم لغة البرمجة، ومن فهمها بنى ما يريد."],
@@ -188,7 +184,7 @@ const I18N = {
   }
  },
  fr: {
-  dir:"ltr",settings:"Paramètres",language:"Langue",about:"À propos",levels:"Niveaux",learnTerms:"Apprendre le vocabulaire de la programmation",completed:"Vous avez appris",terms:"termes",listen:"Écouter",slow:"Lent",learned:"Appris · Suivant",previous:"Précédent",back:"‹ Niveaux",login:"Se connecter avec Google",logout:"Déconnexion",loading:"Préparation de la connexion...",welcome:"Bienvenue",saved:"Votre progression est enregistrée dans votre compte",saveError:"Impossible d'enregistrer dans votre compte",loginError:"Connexion impossible : ",readError:"Impossible de lire vos données : ",speechUnsupported:"La synthèse vocale n'est pas prise en charge. Ouvrez ce lien dans Chrome ou Safari.",speechError:"La lecture audio a échoué. Essayez Chrome ou Safari.",noSound:"Aucun son. Vérifiez le volume et le mode silencieux, ou essayez Chrome ou Safari.",author:"Créé et développé par",aboutText:"Codelex est une application éducative qui aide à apprendre le vocabulaire anglais de la programmation, à comprendre ses définitions et ses usages grâce à des explications et des exemples de code. Elle comprend dix niveaux et cent termes, avec suivi de progression et prononciation anglaise.",close:"Fermer",account:"Compte",chooseLanguage:"Choisissez la langue de l'application",
+  dir:"ltr",settings:"Paramètres",language:"Langue",about:"À propos",levels:"Niveaux",learnTerms:"Apprendre le vocabulaire de la programmation",completed:"Vous avez appris",terms:"termes",listen:"Écouter",slow:"Lent",learned:"Appris · Suivant",previous:"Précédent",back:"‹ Niveaux",login:"Se connecter avec Google",logout:"Déconnexion",loading:"Préparation de la connexion...",welcome:"Bienvenue",saved:"Votre progression est enregistrée dans votre compte",saveError:"Impossible d'enregistrer dans votre compte",loginError:"Connexion impossible : ",readError:"Impossible de lire vos données : ",speechUnsupported:"La synthèse vocale n'est pas prise en charge. Ouvrez ce lien dans Chrome ou Safari.",speechError:"La lecture audio a échoué. Essayez Chrome ou Safari.",author:"Créé et développé par",aboutText:"Codelex est une application éducative qui aide à apprendre le vocabulaire anglais de la programmation, à comprendre ses définitions et ses usages grâce à des explications et des exemples de code. Elle comprend dix niveaux et cent termes, avec suivi de progression et prononciation anglaise.",close:"Fermer",account:"Compte",chooseLanguage:"Choisissez la langue de l'application",
   tips:["👋 Bienvenue sur Codelex ! Chaque terme appris vous rapproche de votre objectif 💻","🚀 Chaque erreur de programmation est une occasion d'apprendre.","🌱 Vous n'avez pas besoin de tout savoir aujourd'hui : apprenez un nouveau terme.","🔥 La régularité compte plus que la vitesse. Dix minutes par jour font la différence.","🧠 Comprendre les termes, c'est mieux comprendre le langage de la programmation."],
   levelsNames:["Bases de la programmation","Variables et types de données","Conditions et boucles","Fonctions et instructions","Structures de données","Développement d'applications","Bases de données","Internet et réseaux","Cybersécurité","Termes avancés"],
   defs:{
@@ -215,7 +211,7 @@ const I18N = {
   }
  },
  es: {
-  dir:"ltr",settings:"Configuración",language:"Idioma",about:"Acerca de",levels:"Niveles",learnTerms:"Aprende vocabulario de programación",completed:"Has aprendido",terms:"términos",listen:"Escuchar",slow:"Lento",learned:"Aprendido · Siguiente",previous:"Anterior",back:"‹ Niveles",login:"Iniciar sesión con Google",logout:"Cerrar sesión",loading:"Preparando el inicio de sesión...",welcome:"Bienvenido",saved:"Tu progreso está guardado en tu cuenta",saveError:"No se pudo guardar en tu cuenta",loginError:"No se pudo iniciar sesión: ",readError:"No se pudieron leer tus datos: ",speechUnsupported:"Este navegador no admite la síntesis de voz. Abre el enlace en Chrome o Safari.",speechError:"No se pudo reproducir el audio. Prueba Chrome o Safari.",noSound:"No se escucha ningún sonido. Comprueba el volumen y el modo silencio, o prueba Chrome o Safari.",author:"Creado y desarrollado por",aboutText:"Codelex es una aplicación educativa que ayuda a aprender términos de programación en inglés y comprender sus significados y usos mediante explicaciones y ejemplos de código. Incluye diez niveles y cien términos, seguimiento del progreso y pronunciación en inglés.",close:"Cerrar",account:"Cuenta",chooseLanguage:"Elige el idioma de la aplicación",
+  dir:"ltr",settings:"Configuración",language:"Idioma",about:"Acerca de",levels:"Niveles",learnTerms:"Aprende vocabulario de programación",completed:"Has aprendido",terms:"términos",listen:"Escuchar",slow:"Lento",learned:"Aprendido · Siguiente",previous:"Anterior",back:"‹ Niveles",login:"Iniciar sesión con Google",logout:"Cerrar sesión",loading:"Preparando el inicio de sesión...",welcome:"Bienvenido",saved:"Tu progreso está guardado en tu cuenta",saveError:"No se pudo guardar en tu cuenta",loginError:"No se pudo iniciar sesión: ",readError:"No se pudieron leer tus datos: ",speechUnsupported:"Este navegador no admite la síntesis de voz. Abre el enlace en Chrome o Safari.",speechError:"No se pudo reproducir el audio. Prueba Chrome o Safari.",author:"Creado y desarrollado por",aboutText:"Codelex es una aplicación educativa que ayuda a aprender términos de programación en inglés y comprender sus significados y usos mediante explicaciones y ejemplos de código. Incluye diez niveles y cien términos, seguimiento del progreso y pronunciación en inglés.",close:"Cerrar",account:"Cuenta",chooseLanguage:"Elige el idioma de la aplicación",
   tips:["👋 ¡Te damos la bienvenida a Codelex! Cada término que aprendes te acerca a tu objetivo 💻","🚀 Cada error de programación es una oportunidad para aprender.","🌱 No necesitas saberlo todo hoy; aprende un término nuevo.","🔥 La constancia importa más que la velocidad. Diez minutos al día marcan la diferencia.","🧠 Comprender los términos ayuda a comprender el lenguaje de programación."],
   levelsNames:["Fundamentos de programación","Variables y tipos de datos","Condiciones y bucles","Funciones e instrucciones","Estructuras de datos","Desarrollo de aplicaciones","Bases de datos","Internet y redes","Ciberseguridad","Términos avanzados"],
   defs:{
@@ -263,15 +259,14 @@ function drawerMarkup(){
  <aside id="codelexDrawer" class="drawer">
  <div class="drawer-head"><strong>Codelex</strong><button class="drawer-close" onclick="closeDrawer()" aria-label="${esc(tr("close"))}">×</button></div>
  <div class="drawer-profile">${avatar}<div class="drawer-user">${identity}</div></div>
- <button class="drawer-item" onclick="showSettings();closeDrawer()">⚙️ <span>${esc(tr("settings"))}</span></button>
- <button class="drawer-item" onclick="showAbout();closeDrawer()">ⓘ <span>${esc(tr("about"))}</span></button>
+ <button class="drawer-item" onclick="closeDrawer();showSettings()">⚙️ <span>${esc(tr("settings"))}</span></button>
+ <button class="drawer-item" onclick="closeDrawer();showAbout()">ⓘ <span>${esc(tr("about"))}</span></button>
  <div class="drawer-section">${esc(tr("language"))}</div>
  <div class="lang-options">
  <button class="lang-choice ${appLang==="ar"?"selected":""}" onclick="setLanguage('ar')">🇸🇦 العربية</button>
  <button class="lang-choice ${appLang==="fr"?"selected":""}" onclick="setLanguage('fr')">🇫🇷 Français</button>
  <button class="lang-choice ${appLang==="es"?"selected":""}" onclick="setLanguage('es')">🇪🇸 Español</button>
  </div>
- <div class="drawer-author"><small>${esc(tr("author"))}</small><strong>Mr Abbas</strong></div>
  ${user?`<button class="drawer-logout" onclick="logout();closeDrawer()">${esc(tr("logout"))}</button>`:""}
  </aside>`;
 }
@@ -315,14 +310,15 @@ init();
 </script>
 <script>
 const tips=I18N[appLang].tips;
+function closeWelcome(){const w=document.getElementById("welcome");if(w)w.style.display="none";}
 function showWelcome(){
  let i=0;
  try{i=parseInt(localStorage.getItem("tipIndex")||"0",10);if(isNaN(i)||i>=tips.length||i<0)i=0;localStorage.setItem("tipIndex",String((i+1)%tips.length))}catch(e){i=0}
  const w=document.getElementById("welcome");
- document.getElementById("welcomeText").textContent=tips[i];document.getElementById("welcome").dir=I18N[appLang].dir;
+ document.getElementById("welcomeText").textContent=tips[i];
+ w.dir=I18N[appLang].dir;
+ document.getElementById("welcomeStart").textContent=appLang==="ar"?"ابدأ":appLang==="fr"?"Commencer":"Empezar";
  w.style.display="flex";
- setTimeout(()=>{document.getElementById("wfill").style.width="100%"},50);
- setTimeout(()=>{w.classList.add("hide");setTimeout(()=>{w.style.display="none"},400)},4000);
 }
 showWelcome();
 </script>
@@ -348,22 +344,345 @@ if ("serviceWorker" in navigator) {
   });
 }
  </script>
-<script type="module">
-import {signInWithCredential} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-window.signInWithCredentialFn = signInWithCredential;
-</script>
+
 <script>
-window.login = async function(){
-  try{
-    const cap = window.Capacitor;
-    if(cap && cap.isNativePlatform && cap.isNativePlatform()){
-      const r = await cap.Plugins.FirebaseAuthentication.signInWithGoogle();
-      const idToken = r && r.credential && r.credential.idToken;
-      if(!idToken) throw new Error("no-id-token");
-      await window.signInWithCredentialFn(FB.auth, FB.GoogleAuthProvider.credential(idToken));
-    } else {
-      await FB.signInWithPopup(FB.auth, new FB.GoogleAuthProvider());
+/* Codelex feature upgrade — add this script immediately before </body> in index.html */
+(function () {
+  const extra = {
+    ar: {
+      home:"الرئيسية", levels:"المستويات", search:"ابحث عن مصطلح", favorites:"المفضلة",
+      flashcards:"البطاقات التعليمية", quiz:"اختبر نفسك", stats:"إحصائياتي",
+      continue:"تابع التعلّم", challenge:"تحدّي اليوم", challengeText:"تعلّم 3 مصطلحات جديدة اليوم.",
+      total:"إجمالي المصطلحات", learned:"مصطلحات تعلّمتها", rate:"نسبة الإنجاز",
+      addFav:"أضف إلى المفضلة", removeFav:"إزالة من المفضلة", noFav:"لا توجد مصطلحات في المفضلة بعد.",
+      reveal:"اكشف المعنى", next:"التالي", start:"ابدأ الاختبار", question:"السؤال",
+      finish:"إنهاء الاختبار", score:"نتيجتك", correct:"إجابة صحيحة", streak:"سلسلة التعلّم",
+      days:"أيام", today:"اليوم", back:"رجوع", noResults:"لا توجد نتائج مطابقة.",
+      choose:"اختر الإجابة الصحيحة", allDone:"أكملت هذا المستوى! أحسنت.",
+      level:"المستوى", terms:"مصطلح", menu:"القائمة", reset:"إعادة ضبط التقدم", resetConfirm:"هل أنت متأكد؟ سيتم حذف كل المصطلحات التي تعلمتها وإعادة التقدم إلى الصفر.", resetDone:"تمت إعادة ضبط تقدمك. يمكنك البدء من جديد.", review:"المراجعة الذكية", reviewEmpty:"لا توجد مصطلحات مستحقة للمراجعة الآن. أحسنت!", reviewAgain:"أحتاج إلى مراجعة", reviewKnown:"أتقنت المصطلح", reviewDue:"مصطلحات للمراجعة", achievements:"إنجازاتك", badgeFirst:"البداية", badgeFirstDesc:"تعلّم أول مصطلح", badgeTen:"متعلّم نشيط", badgeTenDesc:"تعلّم 10 مصطلحات", badgeHalf:"نصف الطريق", badgeHalfDesc:"تعلّم نصف المصطلحات", badgeAll:"خبير Codelex", badgeAllDesc:"أكمل جميع المصطلحات", badgeStreak:"مواظب", badgeStreakDesc:"حافظ على سلسلة 7 أيام", badgeQuiz:"متفوّق", badgeQuizDesc:"احصل على 80% في اختبار",
+    },
+    fr: {
+      home:"Accueil", levels:"Niveaux", search:"Rechercher un terme", favorites:"Favoris",
+      flashcards:"Cartes mémoire", quiz:"Quiz", stats:"Mes statistiques",
+      continue:"Continuer", challenge:"Défi du jour", challengeText:"Apprenez 3 nouveaux termes aujourd'hui.",
+      total:"Nombre total de termes", learned:"Termes appris", rate:"Progression",
+      addFav:"Ajouter aux favoris", removeFav:"Retirer des favoris", noFav:"Aucun favori pour le moment.",
+      reveal:"Afficher la définition", next:"Suivant", start:"Commencer le quiz", question:"Question",
+      finish:"Terminer le quiz", score:"Votre résultat", correct:"Bonne réponse", streak:"Série d'apprentissage",
+      days:"jours", today:"Aujourd'hui", back:"Retour", noResults:"Aucun résultat.",
+      choose:"Choisissez la bonne réponse", allDone:"Niveau terminé ! Bravo.",
+      level:"Niveau", terms:"termes", menu:"Menu", reset:"Réinitialiser la progression", resetConfirm:"Êtes-vous sûr ? Tous les termes appris seront supprimés et la progression remise à zéro.", resetDone:"Votre progression a été réinitialisée.", review:"Révision intelligente", reviewEmpty:"Aucun terme à réviser pour le moment. Bravo !", reviewAgain:"À revoir", reviewKnown:"Je maîtrise", reviewDue:"Termes à réviser", achievements:"Vos réussites", badgeFirst:"Départ", badgeFirstDesc:"Apprenez votre premier terme", badgeTen:"Apprenant actif", badgeTenDesc:"Apprenez 10 termes", badgeHalf:"Mi-parcours", badgeHalfDesc:"Apprenez la moitié des termes", badgeAll:"Expert Codelex", badgeAllDesc:"Terminez tous les termes", badgeStreak:"Régulier", badgeStreakDesc:"Atteignez une série de 7 jours", badgeQuiz:"Excellent", badgeQuizDesc:"Obtenez 80 % à un quiz",
+    },
+    es: {
+      home:"Inicio", levels:"Niveles", search:"Buscar un término", favorites:"Favoritos",
+      flashcards:"Tarjetas", quiz:"Cuestionario", stats:"Mis estadísticas",
+      continue:"Continuar aprendiendo", challenge:"Reto de hoy", challengeText:"Aprende 3 términos nuevos hoy.",
+      total:"Total de términos", learned:"Términos aprendidos", rate:"Progreso",
+      addFav:"Añadir a favoritos", removeFav:"Quitar de favoritos", noFav:"Todavía no hay favoritos.",
+      reveal:"Mostrar definición", next:"Siguiente", start:"Comenzar cuestionario", question:"Pregunta",
+      finish:"Finalizar cuestionario", score:"Tu resultado", correct:"Respuesta correcta", streak:"Racha de aprendizaje",
+      days:"días", today:"Hoy", back:"Volver", noResults:"No hay resultados.",
+      choose:"Elige la respuesta correcta", allDone:"¡Nivel completado! Muy bien.",
+      level:"Nivel", terms:"términos", menu:"Menú", reset:"Reiniciar el progreso", resetConfirm:"¿Estás seguro? Se borrarán todos los términos aprendidos y el progreso volverá a cero.", resetDone:"Tu progreso se ha reiniciado.", review:"Repaso inteligente", reviewEmpty:"No hay términos pendientes de repaso. ¡Bien hecho!", reviewAgain:"Necesito repasar", reviewKnown:"Lo domino", reviewDue:"Términos para repasar", achievements:"Tus logros", badgeFirst:"Comienzo", badgeFirstDesc:"Aprende tu primer término", badgeTen:"Estudiante activo", badgeTenDesc:"Aprende 10 términos", badgeHalf:"A mitad de camino", badgeHalfDesc:"Aprende la mitad de los términos", badgeAll:"Experto Codelex", badgeAllDesc:"Completa todos los términos", badgeStreak:"Constante", badgeStreakDesc:"Mantén una racha de 7 días", badgeQuiz:"Excelente", badgeQuizDesc:"Consigue un 80 % en un cuestionario",
     }
-  }catch(e){ msg = tr("loginError") + (e.code || e.message); render(); }
+  };
+
+  const tx = k => (extra[appLang] && extra[appLang][k]) || extra.ar[k] || k;
+  let reviewData = {};
+  try { reviewData = JSON.parse(localStorage.getItem("codelex-review") || "{}"); } catch (_) {}
+  const saveReviewData = () => { try { localStorage.setItem("codelex-review", JSON.stringify(reviewData)); } catch (_) {} };
+  const localDay = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+  const dayOffset = n => { const d=new Date(); d.setDate(d.getDate()+n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+  const dueReviews = () => allTerms().filter(t => reviewData[t.id] && reviewData[t.id].due <= localDay());
+  let reviewCurrent = 0;
+  function reviewAnswer(known) {
+    const due = dueReviews();
+    const t = due[reviewCurrent];
+    if (!t) { view="review"; render(); return; }
+    const item = reviewData[t.id] || {box:0};
+    if (known) {
+      const intervals = [1,3,7,14,30];
+      item.box = Math.min((item.box||0)+1, intervals.length-1);
+      item.due = dayOffset(intervals[item.box]);
+    } else {
+      item.box = 0;
+      item.due = localDay();
+    }
+    reviewData[t.id] = item;
+    saveReviewData();
+    const remaining = dueReviews();
+    if (!remaining.length) { reviewCurrent=0; }
+    else reviewCurrent = Math.min(reviewCurrent, remaining.length-1);
+    render();
+  }
+  function achievementList() {
+    const n=learnedCount(), total=totalTerms(), streak=streakCount();
+    let best=0; try { best=Number(localStorage.getItem("codelex-best-quiz")||0); } catch (_) {}
+    return [
+      ["🏁",tx("badgeFirst"),tx("badgeFirstDesc"),n>=1],
+      ["📚",tx("badgeTen"),tx("badgeTenDesc"),n>=10],
+      ["🌟",tx("badgeHalf"),tx("badgeHalfDesc"),n>=Math.ceil(total/2)],
+      ["🏆",tx("badgeAll"),tx("badgeAllDesc"),n>=total],
+      ["🔥",tx("badgeStreak"),tx("badgeStreakDesc"),streak>=7],
+      ["🎯",tx("badgeQuiz"),tx("badgeQuizDesc"),best>=80]
+    ];
+  }
+
+  let favorites = new Set();
+  let flashIndex = 0, flashRevealed = false, quizItems = [], quizIndex = 0, quizScore = 0, quizFinished = false;
+  try { favorites = new Set(JSON.parse(localStorage.getItem("codelex-favorites") || "[]")); } catch (_) {}
+  const allTerms = () => T.flatMap((arr, li) => arr.map((term, ti) => ({...term, li, ti, id:key(li,ti)})));
+  const totalTerms = () => T.reduce((n, a) => n + a.length, 0);
+  const learnedCount = () => Object.keys(S.done || {}).filter(k => S.done[k]).length;
+  const saveFavorites = () => { try { localStorage.setItem("codelex-favorites", JSON.stringify([...favorites])); } catch (_) {} };
+  const todayKey = () => new Date().toISOString().slice(0,10);
+  function updateStreak() {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem("codelex-streak") || "{}"); } catch (_) {}
+    const today = todayKey();
+    if (data.last !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+      data.count = data.last === yesterday ? (data.count || 0) + 1 : 1;
+      data.last = today;
+      try { localStorage.setItem("codelex-streak", JSON.stringify(data)); } catch (_) {}
+    }
+    return data.count || 0;
+  }
+  const streakCount = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem("codelex-streak") || "{}");
+      const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+      return (d.last === todayKey() || d.last === yesterday) ? (d.count || 0) : 0;
+    } catch (_) { return 0; }
+  };
+  function progressBar() {
+    const n = learnedCount(), total = totalTerms(), pct = total ? Math.round(n/total*100) : 0;
+    return `<div class="bar" style="height:9px;margin:10px 0 5px"><i style="height:9px;width:${pct}%"></i></div><div class="c">${pct}%</div>`;
+  }
+  function featureButton(icon, label, action) {
+    return `<button class="row feature-row" onclick="${action}"><span class="n">${icon}</span><span class="t">${label}</span><span class="c">›</span></button>`;
+  }
+  drawerMarkup = function () {
+    const user = FB && FB.user;
+    const avatar = user && user.photoURL
+      ? `<img class="drawer-avatar" src="${esc(user.photoURL)}" referrerpolicy="no-referrer" alt="">`
+      : `<div class="drawer-avatar placeholder">👤</div>`;
+    const identity = user
+      ? `<div class="drawer-name">${esc(user.displayName || user.email || "")}</div><div class="drawer-email">${esc(user.email || "")}</div>`
+      : `<div class="drawer-name">${esc(tr("account"))}</div><button class="drawer-login" onclick="login();closeDrawer()">${esc(tr("login"))}</button>`;
+    const levelLinks = L.map((l,i) => `<button class="drawer-item level-link" onclick="openLv(${i});closeDrawer()"><span class="n">${i+1}</span><span>${esc(I18N[appLang].levelsNames[i])}</span><small>${cnt(i)}/${T[i].length}</small></button>`).join("");
+    return `<div id="codelexOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+      <aside id="codelexDrawer" class="drawer">
+        <div class="drawer-head"><strong>Codelex</strong><button class="drawer-close" onclick="closeDrawer()" aria-label="${esc(tr("close"))}">×</button></div>
+        <div class="drawer-profile">${avatar}<div class="drawer-user">${identity}</div></div>
+        <button class="drawer-item" onclick="goHome();closeDrawer()">⌂ <span>${tx("home")}</span></button>
+        <button class="drawer-section drawer-level-toggle" type="button" onclick="toggleDrawerLevels(this)" aria-expanded="false" aria-controls="drawerLevelsList"><span>${tx("levels")}</span><span class="drawer-level-arrow" aria-hidden="true">⌄</span></button>
+        <div id="drawerLevelsList" class="drawer-level-list" hidden>${levelLinks}</div>
+        <div class="drawer-section">${tx("menu")}</div>
+        <button class="drawer-item" onclick="closeDrawer();showSearch()">⌕ <span>${tx("search")}</span></button>
+        <button class="drawer-item" onclick="closeDrawer();showFavorites()">★ <span>${tx("favorites")}</span></button>
+        <button class="drawer-item" onclick="closeDrawer();showFlashcards()">▤ <span>${tx("flashcards")}</span></button>
+        <button class="drawer-item" onclick="closeDrawer();showReview()">⟳ <span>${tx("review")}</span><small>${dueReviews().length}</small></button>
+        <button class="drawer-item" onclick="closeDrawer();startQuiz()">✓ <span>${tx("quiz")}</span></button>
+        <button class="drawer-item" onclick="closeDrawer();showStats()">▥ <span>${tx("stats")}</span></button>
+        <button class="drawer-item reset-progress-item" onclick="closeDrawer();resetProgress()">↺ <span>${tx("reset")}</span></button>
+        <div class="drawer-section">${tr("settings")}</div>
+        <button class="drawer-item" onclick="closeDrawer();showSettings()">⚙️ <span>${esc(tr("settings"))}</span></button>
+        <button class="drawer-item" onclick="closeDrawer();showAbout()">ⓘ <span>${esc(tr("about"))}</span></button>
+               ${user ? `<button class="drawer-logout" onclick="logout();closeDrawer()">${esc(tr("logout"))}</button>` : ""}
+      </aside>`;
+  };
+  window.toggleDrawerLevels = function(button){
+    const list = document.getElementById("drawerLevelsList");
+    if(!list) return;
+    const willOpen = list.hidden;
+    list.hidden = !willOpen;
+    button.setAttribute("aria-expanded", String(willOpen));
+    const arrow = button.querySelector(".drawer-level-arrow");
+    if(arrow) arrow.textContent = willOpen ? "⌃" : "⌄";
+  };
+  goHome = function(){ view="levels"; render(); };
+  openLv = function(i){ lv=i; ix=Math.min(cnt(i),T[i].length-1); if(ix<0)ix=0; view="lesson"; render(); };
+  learn = function(){
+    S.done[key(lv,ix)] = 1;
+    save();
+    if(ix<T[lv].length-1) ix++;
+    else {
+      msg=tx("allDone");
+      view="levels";
+    }
+    render();
+  };
+  const header = content => `<header class="app-header"><button class="menu-button" onclick="openDrawer()" aria-label="Menu">☰</button><strong>Codelex</strong></header>${drawerMarkup()}${content}`;
+  function dashboard() {
+    const n=learnedCount(), total=totalTerms(), pct=total?Math.round(n/total*100):0;
+    const last = Object.keys(S.done).filter(k=>S.done[k]).pop();
+    const continueBtn = last ? (()=>{const p=last.split("-").map(Number);return `<button class="btn" onclick="openLv(${p[0]});ix=${Math.min(p[1]+1,T[p[0]].length-1)};render()">${tx("continue")}</button>`})() : `<button class="btn" onclick="openLv(0)">${tx("continue")}</button>`;
+    return `<section class="dash-hero"><div class="sub">${tx("home")}</div><h1>Codelex</h1><p>${tr("learnTerms")}</p>${continueBtn}</section>
+      <div class="stats-grid">
+        <div class="stat-card"><strong>${n}</strong><span>${tx("learned")}</span></div>
+        <div class="stat-card"><strong>${total}</strong><span>${tx("total")}</span></div>
+        <div class="stat-card"><strong>${pct}%</strong><span>${tx("rate")}</span></div>
+        <div class="stat-card"><strong>🔥 ${streakCount()}</strong><span>${tx("streak")} (${tx("days")})</span></div>
+      </div>
+      <section class="card"><div class="top"><strong>${tx("rate")}</strong><span>${n}/${total}</span></div>${progressBar()}</section>
+      <div id="st">${esc(msg)}</div>`;
+  }
+  function termCard(t, withActions=true) {
+    const def=(I18N[appLang].defs && I18N[appLang].defs[t.e]) || t.d;
+    return `<article class="card"><div class="term en">${esc(t.e)}</div><div style="font-size:19px;line-height:1.8">${esc(def)}</div>${t.c?`<pre>${esc(t.c)}</pre>`:""}
+      ${withActions?`<button class="sp" onclick="toggleFavorite('${t.id}')">${favorites.has(t.id)?"★":"☆"} ${favorites.has(t.id)?tx("removeFav"):tx("addFav")}</button>`:""}</article>`;
+  }
+  showSearch = function(){ view="search"; render(); };
+  showFavorites = function(){ view="favorites"; render(); };
+  showFlashcards = function(){ flashIndex=0;flashRevealed=false;view="flashcards";render(); };
+  showReview = function(){ reviewCurrent=0;view="review";render(); };
+  showStats = function(){ view="stats";render(); };
+  window.resetProgress = async function(){
+    if(!window.confirm(tx("resetConfirm"))) return;
+    S.done = {};
+    try { localStorage.setItem("codelex", JSON.stringify(S)); } catch (_) {}
+    try { localStorage.removeItem("codelex-streak"); } catch (_) {}
+    msg = tx("resetDone");
+    view = "levels";
+    render();
+    await save();
+    render();
+  };
+  toggleFavorite = function(id){ if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavorites();render(); };
+  startQuiz = function(){
+    const pool=allTerms();
+    quizItems=pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+    quizIndex=0;quizScore=0;quizFinished=false;view="quiz";render();
+  };
+  chooseQuiz = function(answer){
+    if(quizFinished)return;
+    const current=quizItems[quizIndex];
+    if(answer===current.e)quizScore++;
+    else {
+      const old=reviewData[current.id]||{box:0};
+      old.box=0;old.due=localDay();reviewData[current.id]=old;saveReviewData();
+    }
+    quizIndex++;
+    if(quizIndex>=quizItems.length){
+      quizFinished=true;
+      const score=Math.round(quizScore/quizItems.length*100);
+      try { const best=Number(localStorage.getItem("codelex-best-quiz")||0); if(score>best)localStorage.setItem("codelex-best-quiz",String(score)); } catch (_) {}
+    }
+    render();
+  };
+  render = function(){
+    document.documentElement.lang=appLang;document.documentElement.dir=I18N[appLang].dir;
+    let content="";
+    if(view==="settings"){
+      content=`<div class="top"><button onclick="goHome()">${tr("back")}</button></div><section class="card"><h2>${tr("settings")}</h2><p>${tr("chooseLanguage")}</p><div class="settings-langs"><button class="lang-choice ${appLang==="ar"?"selected":""}" onclick="setLanguage('ar')">🇸🇦 العربية</button><button class="lang-choice ${appLang==="fr"?"selected":""}" onclick="setLanguage('fr')">🇫🇷 Français</button><button class="lang-choice ${appLang==="es"?"selected":""}" onclick="setLanguage('es')">🇪🇸 Español</button></div></section>`;
+    } else if(view==="about"){
+      content=`<div class="top"><button onclick="goHome()">${tr("back")}</button></div><section class="card about-card"><div class="about-logo">Codelex</div><h2>${tr("about")}</h2><p>${tr("aboutText")}</p><div class="about-author"><small>${tr("author")}</small><strong>Mr Abbas</strong></div></section>`;
+    } else if(view==="levels"){
+      content=dashboard();
+    } else if(view==="lesson"){
+      const t=T[lv][ix], done=S.done[key(lv,ix)], definition=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
+      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("level")} ${lv+1} · ${ix+1}/${T[lv].length}</span></div>
+        <div class="card"><div class="term en">${esc(t.e)}</div><button class="sp" onclick="say(1)">🔊 ${tr("listen")}</button><button class="sp" onclick="say(0.5)">🐢 ${tr("slow")}</button><div id="sm" class="c" style="margin-bottom:8px"></div><div style="font-size:20px;line-height:1.8">${esc(definition)}</div>${t.c?`<pre>${esc(t.c)}</pre>`:""}<button class="sp" onclick="toggleFavorite('${key(lv,ix)}')">${favorites.has(key(lv,ix))?"★":"☆"} ${favorites.has(key(lv,ix))?tx("removeFav"):tx("addFav")}</button></div>
+        <button class="btn" onclick="learn()">${done?"✓ ":""}${tr("learned")}</button>
+        ${ix>0?`<button class="btn ghost" onclick="ix--;render()">${tr("previous")}</button>`:""}<div id="st">${esc(msg)}</div>`;
+    } else if(view==="search"){
+      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("search")}</strong></div><input id="termSearch" class="search-input" placeholder="${tx("search")}" oninput="filterTerms(this.value)" autocomplete="off"><div id="searchResults"></div>`;
+    } else if(view==="favorites"){
+      const fav=allTerms().filter(t=>favorites.has(t.id));
+      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("favorites")} (${fav.length})</strong></div>${fav.length?fav.map(t=>termCard(t)).join(""):`<div class="card">${tx("noFav")}</div>`}`;
+    } else if(view==="flashcards"){
+      const pool=allTerms();const t=pool[flashIndex%pool.length];const def=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
+      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${flashIndex+1}/${pool.length}</span></div><section class="card flash-card"><div class="term en">${esc(t.e)}</div>${flashRevealed?`<p style="font-size:20px;line-height:1.8">${esc(def)}</p>${t.c?`<pre>${esc(t.c)}</pre>`:""}`:`<p class="c">${tx("reveal")}</p>`}</section><button class="btn" onclick="flashRevealed=!flashRevealed;render()">${flashRevealed?tx("next"):tx("reveal")}</button><button class="btn ghost" onclick="flashIndex=(flashIndex+1)%${pool.length};flashRevealed=false;render()">${tx("next")}</button>`;
+      if(flashRevealed) content=content.replace(`onclick="flashRevealed=!flashRevealed;render()"`,`onclick="flashIndex=(flashIndex+1)%${pool.length};flashRevealed=false;render()"`);
+    } else if(view==="quiz"){
+      if(quizFinished){
+        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button></div><section class="card"><h2>${tx("score")}</h2><div class="term">${quizScore}/${quizItems.length}</div><p>${Math.round(quizScore/quizItems.length*100)}% · ${tx("correct")}</p><button class="btn" onclick="startQuiz()">${tx("start")}</button></section>`;
+      } else {
+        const q=quizItems[quizIndex],def=(I18N[appLang].defs&&I18N[appLang].defs[q.e])||q.d;
+        const opts=[q,...allTerms().filter(x=>x.id!==q.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+        window.__codelexQuizOptions=opts.map(x=>x.e);
+        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("question")} ${quizIndex+1}/${quizItems.length}</span></div><section class="card"><h2>${tx("choose")}</h2><p style="font-size:19px;line-height:1.8">${esc(def)}</p></section>${opts.map((o,i)=>`<button class="row quiz-option" onclick="chooseQuiz(window.__codelexQuizOptions[${i}])"><span class="n">${String.fromCharCode(65+i)}</span><span class="t en">${esc(o.e)}</span></button>`).join("")}`;
+      }
+    } else if(view==="review"){
+      const due=dueReviews();
+      const t=due[reviewCurrent];
+      if(!t) {
+        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("review")}</strong></div><section class="card"><div class="term">✓</div><p>${tx("reviewEmpty")}</p></section>`;
+      } else {
+        const def=(I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d;
+        content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><span>${tx("reviewDue")}: ${due.length}</span></div><section class="card"><div class="term en">${esc(t.e)}</div><p style="font-size:19px;line-height:1.8">${esc(def)}</p>${t.c?`<pre>${esc(t.c)}</pre>`:""}</section><button class="btn" onclick="reviewAnswer(true)">✓ ${tx("reviewKnown")}</button><button class="btn ghost" onclick="reviewAnswer(false)">↻ ${tx("reviewAgain")}</button>`;
+      }
+    } else if(view==="stats"){
+      const n=learnedCount(),total=totalTerms();
+      const badges=achievementList();
+      content=`<div class="top"><button onclick="goHome()">${tx("back")}</button><strong>${tx("stats")}</strong></div><section class="card"><div class="term">${n}/${total}</div><p>${tx("learned")}</p>${progressBar()}<p>🔥 ${tx("streak")}: ${streakCount()} ${tx("days")}</p></section><section class="card"><h2>${tx("achievements")}</h2><div class="achievement-grid">${badges.map(b=>`<div class="achievement ${b[3]?"unlocked":""}"><strong>${b[0]}</strong><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join("")}</div></section>${L.map((l,i)=>`<section class="card"><strong>${esc(I18N[appLang].levelsNames[i])}</strong><div class="top"><span>${cnt(i)}/${T[i].length}</span><span>${Math.round(cnt(i)/T[i].length*100)}%</span></div><div class="bar"><i style="width:${cnt(i)/T[i].length*100}%"></i></div></section>`).join("")}`;
+    }
+    el(header(content));
+    if(view==="search") filterTerms("");
+  };
+  filterTerms = function(q){
+    const box=document.getElementById("searchResults");if(!box)return;
+    const query=(q||"").trim().toLowerCase();
+    const matches=allTerms().filter(t=>!query||t.e.toLowerCase().includes(query)||t.d.toLowerCase().includes(query));
+    box.innerHTML=matches.length?matches.slice(0,80).map(t=>`<button class="row" onclick="openLv(${t.li});ix=${t.ti};render()"><span class="t en">${esc(t.e)}</span><span class="c">${esc((I18N[appLang].defs&&I18N[appLang].defs[t.e])||t.d)}</span></button>`).join(""):`<div class="card">${tx("noResults")}</div>`;
+  };
+  updateStreak();
+  const style=document.createElement("style");
+  style.textContent=`
+    .dash-hero{background:linear-gradient(145deg,#102b59,#0f2147);border:1px solid var(--line);border-radius:20px;padding:20px;margin:8px 0 14px}
+    .dash-hero h1{font:700 29px Inter,sans-serif;color:var(--acc);direction:ltr;text-align:center}
+    .dash-hero p{color:var(--mu);margin:6px 0 12px}
+    .stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .achievement{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;opacity:.48;background:#0a1a3a}
+    .achievement.unlocked{opacity:1;border-color:var(--acc);background:#102b59}
+    .achievement strong{font-size:25px}
+    .achievement b{font-size:14px;color:var(--tx)}
+    .achievement small{font-size:12px;line-height:1.5;color:var(--mu)}
+
+    .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:5px}
+    .stat-card strong{font:700 25px Inter,sans-serif;color:var(--acc);direction:ltr}
+    .stat-card span{font-size:13px;color:var(--mu)}
+    .challenge-card{border-color:#28728a}
+    .challenge-card p{margin-bottom:0;color:var(--mu)}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .feature-row{margin:0;min-width:0;padding:9px}
+    .feature-row .t{font-size:15px}
+    .drawer{transform:translateX(-105%);width:min(330px,88vw)}
+    html[dir="rtl"] .drawer{transform:translateX(105%)}
+    .drawer-level-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:start;cursor:pointer;border:0;background:transparent;color:var(--mu);font:inherit}
+    .drawer-level-arrow{font-size:18px;line-height:1;color:var(--tx);margin-inline-start:auto}
+    .drawer-level-list[hidden]{display:none}
+    .drawer-level-list{padding:2px 0 6px}
+    .level-link{font-size:14px;padding:8px 6px}
+    .level-link .n{width:27px;height:27px;font-size:13px}
+    .level-link small{margin-inline-start:auto;color:var(--mu);font-size:11px}
+    .reset-progress-item{color:#ffb4a8;margin-top:8px;border-top:1px solid var(--line);border-radius:0;padding-top:15px}
+    .search-input{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:14px;font:inherit;margin:12px 0}
+    .quiz-option .t{font-size:16px}
+    .flash-card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+    .flash-card .term{text-align:center}
+    @media(min-width:520px){main{padding-bottom:40px}}
+  `;
+  document.head.appendChild(style);
+  render();
+})();
+
+</script>
+
+<script>
+// Codelex preview refinements: keep the About and Settings navigation reliable.
+window.closeWelcome = closeWelcome;
+window.showAbout = function(){
+  if(typeof closeDrawer === "function") closeDrawer();
+  view = "about";
+  render();
 };
-</script></body></html>
+window.showSettings = function(){
+  if(typeof closeDrawer === "function") closeDrawer();
+  view = "settings";
+  render();
+};
+</script>
+</body></html>

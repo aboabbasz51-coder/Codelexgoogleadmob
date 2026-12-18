@@ -1,9 +1,10 @@
+
 {
   "appId": "com.abbas.codelex",
   "appName": "Codelex",
   "webDir": "www",
   "server": {
-    "url": "https://aboabbasz51-coder.github.io/Codelexgoogleadmob/",
+    "url": "https://devni-app.github.io/Codelexgoogleadmob/",
     "cleartext": false
   },
   "plugins": {

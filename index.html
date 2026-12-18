@@ -63,8 +63,18 @@ html[dir="ltr"] .card{direction:ltr}
 </style>
 
 <link rel="manifest" href="./manifest.json">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1913953050604249"
-     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-1913953050604249">
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var inApp=!!(window.Capacitor||window.cordova||/; wv\)|\bwv\b/i.test(ua)||location.protocol==="file:"||location.hostname==="localhost"||location.protocol==="capacitor:"||location.protocol==="app:");
+  if(inApp)return;
+  var s=document.createElement("script");
+  s.async=true;s.crossOrigin="anonymous";
+  s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1913953050604249";
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body><main id="app"></main>
 <div id="welcome" dir="rtl"><div class="logo">Codelex</div><p id="welcomeText"></p><button id="welcomeStart" class="btn" type="button" onclick="closeWelcome()">ابدأ</button></div><script>
@@ -97,19 +107,35 @@ function render(){
 }
 function note(s){const e=document.getElementById("sm");if(e)e.textContent=s}
 const PRON={"API":"A. P. I.","IDE":"I. D. E.","SQL":"S. Q. L.","NoSQL":"No S. Q. L.","SQL injection":"S. Q. L. injection","DNS":"D. N. S.","VPN":"V. P. N.","CI/CD":"C. I., C. D.","HTTP request":"H. T. T. P. request","IP address":"I. P. address","async":"ay-sink","cache":"cash","two-factor":"two factor","null":"null","bool":"bool"};
+let _aud=null;
+function sayFallback(t,r){
+ try{
+  const C=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
+  if(C&&C.speak){C.speak({text:t,lang:"en-US",rate:r,pitch:1,volume:1}).catch(()=>{});return true}
+ }catch(e){}
+ try{
+  if(_aud){_aud.pause();_aud=null}
+  const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(t));
+  a.playbackRate=r;_aud=a;
+  a.onplaying=()=>note("");
+  a.onerror=()=>note(tr("noSound"));
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>note(tr("noSound")));
+  return true;
+ }catch(e){note(tr("noSound"));return false}
+}
 function say(r){
  const t0=T[lv][ix].e;
  const t=PRON[t0]||t0;
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){note(tr("speechUnsupported"));return}
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){sayFallback(t,r);return}
  const go=()=>{
   const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r;
   const vs=speechSynthesis.getVoices();
   const v=vs.find(x=>x.lang&&x.lang.replace("_","-")==="en-US")||vs.find(x=>x.lang&&x.lang.startsWith("en"));
   if(v)u.voice=v;
   u.onstart=()=>note("");
-  u.onerror=e=>note(tr("speechError"));
+  u.onerror=e=>sayFallback(t,r);
   speechSynthesis.speak(u);
-  setTimeout(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending)note(tr("noSound"))},1500);
+  setTimeout(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending)sayFallback(t,r)},1500);
  };
  speechSynthesis.cancel();
  if(speechSynthesis.getVoices().length===0){speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()};setTimeout(()=>{if(speechSynthesis.onvoiceschanged){speechSynthesis.onvoiceschanged=null;go()}},400)}else setTimeout(go,60);
